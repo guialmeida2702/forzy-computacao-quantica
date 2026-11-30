@@ -1,0 +1,112 @@
+{
+  "versao_modelos": "1.1.0",
+  "entrada_dos_pipelines": "janela bruta achatada (janela x 9 sensores); a extracao de caracteristicas e o primeiro passo do proprio Pipeline",
+  "gerado_em": "2026-08-28T23:08:03",
+  "seed": 42,
+  "n_qubits": 4,
+  "faixa_angular_qsvc": "[0, pi/2]",
+  "feature_map": "ZZFeatureMap(reps=2, entanglement=linear)",
+  "ansatz_vqc": "RealAmplitudes(reps=2)",
+  "janela_min": 15,
+  "passo_min": 1,
+  "sensores": [
+    "tensao_V",
+    "corrente_A",
+    "temperatura_C",
+    "rotacao_RPM",
+    "vibracao_mm_s",
+    "pressao_bar",
+    "eficiencia_pct",
+    "thd_tensao_pct",
+    "corrente_partida_A"
+  ],
+  "descritores": [
+    "media",
+    "desvio",
+    "rms",
+    "curtose",
+    "inclinacao",
+    "amplitude",
+    "entropia_espectral",
+    "energia_alta_freq"
+  ],
+  "n_features_classicas": 72,
+  "classes_cenario2": [
+    "alerta",
+    "critico",
+    "normal"
+  ],
+  "protocolo_avaliacao": "hold-out por ciclo de producao (treino: ciclos 1-6, teste: ciclos 7-8)",
+  "artefatos": [
+    {
+      "artefato": "cen1_hibrido_qsvc",
+      "cenario": 1,
+      "n_treino": 1500,
+      "tempo_treino_s": 44.97,
+      "tempo_inferencia_ms_amostra": 20.6892,
+      "acuracia_teste": 0.961980198019802,
+      "f1_macro_teste": 0.9338250228773229,
+      "auc_teste": 0.9910225087659768,
+      "f1_teste": 0.8906605922551253,
+      "n_vetores_suporte": 253
+    },
+    {
+      "artefato": "cen1_quantico_puro_qsvc",
+      "cenario": 1,
+      "n_treino": 1500,
+      "tempo_treino_s": 44.27,
+      "tempo_inferencia_ms_amostra": 20.5115,
+      "acuracia_teste": 0.9457425742574257,
+      "f1_macro_teste": 0.900562575654223,
+      "auc_teste": 0.9527134939486483,
+      "f1_teste": 0.8335358444714459,
+      "n_vetores_suporte": 456
+    },
+    {
+      "artefato": "cen1_classico_rf",
+      "cenario": 1,
+      "n_treino": 1500,
+      "tempo_treino_s": 2.01,
+      "tempo_inferencia_ms_amostra": 0.0399,
+      "acuracia_teste": 0.9857425742574257,
+      "f1_macro_teste": 0.9748203351970164,
+      "auc_teste": 0.9981568827055762,
+      "f1_teste": 0.9582366589327146
+    },
+    {
+      "artefato": "cen2_hibrido_qsvc",
+      "cenario": 2,
+      "n_treino": 1500,
+      "tempo_treino_s": 98.23,
+      "tempo_inferencia_ms_amostra": 29.5522,
+      "acuracia_teste": 0.9354455445544555,
+      "f1_macro_teste": 0.8249370526874965,
+      "auc_ovr_teste": 0.9817569967148599,
+      "n_vetores_suporte": 988
+    },
+    {
+      "artefato": "cen2_classico_rf",
+      "cenario": 2,
+      "n_treino": 1500,
+      "tempo_treino_s": 3.52,
+      "tempo_inferencia_ms_amostra": 0.0364,
+      "acuracia_teste": 0.9611881188118812,
+      "f1_macro_teste": 0.8524589620794555,
+      "auc_ovr_teste": 0.994009289545099
+    },
+    {
+      "artefato": "cen2_vqc",
+      "cenario": 2,
+      "n_treino": 1182,
+      "n_treino_original": 500,
+      "maxiter": 300,
+      "n_parametros": 12,
+      "tempo_treino_s": 1111.6,
+      "tempo_inferencia_ms_amostra": 6.2418,
+      "acuracia_teste": 0.8744554455445545,
+      "f1_macro_teste": 0.6549385304915667,
+      "perda_inicial": 1.4549042585039895,
+      "perda_final": 0.9804223382442697
+    }
+  ]
+}
