@@ -1,0 +1,35 @@
+treino quantico=(1000, 72)  teste=(2525, 72)  anomalias treino=211
+
+(a) Impacto da faixa de codificacao angular (ZZFeatureMap reps=2, linear):
+  ZZFeatureMap reps=2 escala=[-pi, pi] (especificado) AUC=0.9416 F1=0.7234 prof= 17 portas= 26 t_tr=20.2s
+  ZZFeatureMap reps=2 escala=[0, pi]             AUC=0.9890 F1=0.8917 prof= 17 portas= 26 t_tr=9.8s
+  ZZFeatureMap reps=2 escala=[0, pi/2]           AUC=0.9938 F1=0.9152 prof= 17 portas= 26 t_tr=9.8s
+  ZZFeatureMap reps=2 escala=[0, pi/4]           AUC=0.9935 F1=0.9150 prof= 17 portas= 26 t_tr=9.5s
+  ZZFeatureMap reps=2 escala=[0, pi/8]           AUC=0.9906 F1=0.8918 prof= 17 portas= 26 t_tr=9.4s
+-> faixa adotada: [0, pi/2] (AUC=0.9938)
+
+(b) Comparacao de quantum feature maps (faixa adotada):
+  ZZFeatureMap (reps=1, linear)                  AUC=0.9949 F1=0.9172 prof= 10 portas= 13 t_tr=9.2s
+  ZZFeatureMap (reps=2, linear)                  AUC=0.9938 F1=0.9152 prof= 17 portas= 26 t_tr=9.8s
+  ZZFeatureMap (reps=2, full)                    AUC=0.9937 F1=0.8993 prof= 29 portas= 44 t_tr=11.1s
+  PauliFeatureMap (Z,ZZ,ZZZ reps=2)              AUC=0.9918 F1=0.9006 prof= 38 portas= 46 t_tr=10.9s
+  Fourier Feature Map (reps=2)                   AUC=0.9949 F1=0.9119 prof=  8 portas= 18 t_tr=9.4s
+  Fourier Feature Map (reps=3)                   AUC=0.9941 F1=0.8979 prof= 11 portas= 25 t_tr=9.7s
+  (amplitude encoding usa PCA com 16 componentes = 2^4)
+  Amplitude Encoding (RawFeatureVector, 16 comp.) AUC=0.9147 F1=0.6958 prof= 24 portas= 30 t_tr=8.4s
+
+                    faixa    AUC     F1  kernel_media_fora_diagonal  kernel_desvio_fora_diagonal
+[-pi, pi] (especificado) 0.9416 0.7234                      0.1149                       0.1639
+                 [0, pi] 0.9890 0.8917                      0.4805                       0.3524
+               [0, pi/2] 0.9938 0.9152                      0.6550                       0.3493
+               [0, pi/4] 0.9935 0.9150                      0.6262                       0.3449
+               [0, pi/8] 0.9906 0.8918                      0.8593                       0.1966
+
+                                          modelo    AUC     F1  profundidade  n_portas  tempo_treino_s  tempo_inferencia_ms_amostra
+                  ZZFeatureMap (reps=1, linear) 0.9949 0.9172            10        13            9.18                       9.4084
+                  ZZFeatureMap (reps=2, linear) 0.9938 0.9152            17        26            9.76                      10.5673
+                    ZZFeatureMap (reps=2, full) 0.9937 0.8993            29        44           11.06                      12.0336
+              PauliFeatureMap (Z,ZZ,ZZZ reps=2) 0.9918 0.9006            38        46           10.86                      11.8263
+                   Fourier Feature Map (reps=2) 0.9949 0.9119             8        18            9.36                       9.9480
+                   Fourier Feature Map (reps=3) 0.9941 0.8979            11        25            9.73                      10.8052
+Amplitude Encoding (RawFeatureVector, 16 comp.) 0.9147 0.6958            24        30            8.40                       9.2991

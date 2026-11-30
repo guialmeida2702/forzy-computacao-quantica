@@ -1,0 +1,8 @@
+modelo,AUC,F1,acuracia,tempo_treino_s,tempo_inferencia_ms_amostra,profundidade,n_portas,n_qubits,observacao
+"ZZFeatureMap (reps=1, linear)",0.9949,0.9172,0.9719,9.18,9.4084,10,13,4,
+"ZZFeatureMap (reps=2, linear)",0.9938,0.9152,0.9711,9.76,10.5673,17,26,4,
+"ZZFeatureMap (reps=2, full)",0.9937,0.8993,0.9651,11.06,12.0336,29,44,4,
+"PauliFeatureMap (Z,ZZ,ZZZ reps=2)",0.9918,0.9006,0.9663,10.86,11.8263,38,46,4,
+Fourier Feature Map (reps=2),0.9949,0.9119,0.9707,9.36,9.948,8,18,4,
+Fourier Feature Map (reps=3),0.9941,0.8979,0.9651,9.73,10.8052,11,25,4,
+"Amplitude Encoding (RawFeatureVector, 16 comp.)",0.9147,0.6958,0.9172,8.4,9.2991,24,30,4,PCA com 16 componentes; preparacao de estado exata

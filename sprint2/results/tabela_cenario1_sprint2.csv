@@ -1,0 +1,9 @@
+modelo,familia,acuracia,precisao_macro,recall_macro,f1_macro,auc_roc,tempo_treino_s,tempo_inferencia_ms_amostra
+SVM-RBF (clássico),classico,0.9838,0.9655,0.9769,0.9711,0.9976,0.113,0.0622
+Random Forest (clássico),classico,0.9826,0.9565,0.9838,0.9695,0.9983,0.963,0.0738
+Rede Neural MLP (clássico),classico,0.9715,0.9347,0.9686,0.9505,0.9968,0.394,0.0202
+Híbrido: features clássicas + QSVC,hibrido,0.9604,0.9083,0.9648,0.9333,0.9942,21.877,14.877
+Quântico puro: leitura instantânea + QSVC,quantico,0.9406,0.9055,0.8738,0.8886,0.9575,21.306,15.695
+"SVM-RBF (clássico, treino completo)",classico_completo,0.9869,0.9743,0.9788,0.9765,0.9986,0.199,0.0494
+"Random Forest (clássico, treino completo)",classico_completo,0.9857,0.9686,0.981,0.9746,0.9986,2.875,0.0631
+"Rede Neural MLP (clássico, treino completo)",classico_completo,0.983,0.9649,0.9745,0.9696,0.9979,1.656,0.0172

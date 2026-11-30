@@ -1,0 +1,42 @@
+=== (1) Escalabilidade 200 -> conjunto completo ===
+   {'n_treino': 200, 'SVM-RBF_AUC': 0.9932, 'SVM-RBF_F1': 0.9099, 'SVM-RBF_tempo_s': 0.03, 'RandomForest_AUC': 0.9959, 'RandomForest_F1': 0.9264, 'RandomForest_tempo_s': 0.53, 'MLP_AUC': 0.9861, 'MLP_F1': 0.898, 'MLP_tempo_s': 0.15, 'Hibrido_QSVC_AUC': 0.9852, 'Hibrido_QSVC_F1': 0.8834, 'Hibrido_QSVC_tempo_s': 1.48}
+   {'n_treino': 500, 'SVM-RBF_AUC': 0.9974, 'SVM-RBF_F1': 0.9394, 'SVM-RBF_tempo_s': 0.02, 'RandomForest_AUC': 0.9971, 'RandomForest_F1': 0.9367, 'RandomForest_tempo_s': 0.77, 'MLP_AUC': 0.995, 'MLP_F1': 0.9138, 'MLP_tempo_s': 0.29, 'Hibrido_QSVC_AUC': 0.9944, 'Hibrido_QSVC_F1': 0.9044, 'Hibrido_QSVC_tempo_s': 6.16}
+   {'n_treino': 1000, 'SVM-RBF_AUC': 0.9976, 'SVM-RBF_F1': 0.9519, 'SVM-RBF_tempo_s': 0.05, 'RandomForest_AUC': 0.9983, 'RandomForest_F1': 0.9495, 'RandomForest_tempo_s': 1.17, 'MLP_AUC': 0.9968, 'MLP_F1': 0.9184, 'MLP_tempo_s': 0.42, 'Hibrido_QSVC_AUC': 0.9942, 'Hibrido_QSVC_F1': 0.8908, 'Hibrido_QSVC_tempo_s': 21.63}
+   {'n_treino': 2000, 'SVM-RBF_AUC': 0.9986, 'SVM-RBF_F1': 0.9593, 'SVM-RBF_tempo_s': 0.1, 'RandomForest_AUC': 0.9982, 'RandomForest_F1': 0.9593, 'RandomForest_tempo_s': 1.63, 'MLP_AUC': 0.9978, 'MLP_F1': 0.9329, 'MLP_tempo_s': 0.72, 'Hibrido_QSVC_AUC': 0.9938, 'Hibrido_QSVC_F1': 0.9068, 'Hibrido_QSVC_tempo_s': 78.69}
+   {'n_treino': 3363, 'SVM-RBF_AUC': 0.9986, 'SVM-RBF_F1': 0.9609, 'SVM-RBF_tempo_s': 0.19, 'RandomForest_AUC': 0.9986, 'RandomForest_F1': 0.9578, 'RandomForest_tempo_s': 2.76, 'MLP_AUC': 0.9979, 'MLP_F1': 0.9495, 'MLP_tempo_s': 1.53, 'Hibrido_QSVC_AUC': 0.9939, 'Hibrido_QSVC_F1': 0.9007, 'Hibrido_QSVC_tempo_s': 218.97}
+
+=== (1b) Ponto de >5.000 amostras (treino: todos os ciclos exceto 5; teste: ciclo 5) ===
+   SVM-RBF        AUC=0.9984 F1=0.9683 t=0.4s
+   RandomForest   AUC=0.9998 F1=0.9798 t=4.9s
+   MLP            AUC=1.0000 F1=0.9799 t=2.4s
+   Hibrido_QSVC   AUC=0.9896 F1=0.9225 t=561.6s
+
+=== (1c) Escalabilidade no Cenario 2 ===
+   {'n_treino': 200, 'RandomForest_F1m': 0.8109, 'RandomForest_tempo_s': 0.62, 'MLP_F1m': 0.7419, 'MLP_tempo_s': 0.22, 'Hibrido_QSVC_F1m': 0.773, 'Hibrido_QSVC_tempo_s': 2.67}
+   {'n_treino': 500, 'RandomForest_F1m': 0.8166, 'RandomForest_tempo_s': 0.92, 'MLP_F1m': 0.7549, 'MLP_tempo_s': 0.41, 'Hibrido_QSVC_F1m': 0.7955, 'Hibrido_QSVC_tempo_s': 13.04}
+   {'n_treino': 1000, 'RandomForest_F1m': 0.8171, 'RandomForest_tempo_s': 1.46, 'MLP_F1m': 0.7648, 'MLP_tempo_s': 0.78, 'Hibrido_QSVC_F1m': 0.7882, 'Hibrido_QSVC_tempo_s': 45.14}
+   {'n_treino': 2000, 'RandomForest_F1m': 0.8471, 'RandomForest_tempo_s': 3.04, 'MLP_F1m': 0.8172, 'MLP_tempo_s': 2.15, 'Hibrido_QSVC_F1m': 0.8106, 'Hibrido_QSVC_tempo_s': 174.59}
+   {'n_treino': 3363, 'RandomForest_F1m': 0.8383, 'RandomForest_tempo_s': 5.06, 'MLP_F1m': 0.7942, 'MLP_tempo_s': 3.35, 'Hibrido_QSVC_F1m': None, 'Hibrido_QSVC_tempo_s': None}
+
+=== (2) GroupKFold por ciclo (8 folds, ~5.150 amostras de treino por fold) ===
+   SVM-RBF        AUC=0.9979+/-0.0020 F1=0.9548+/-0.0194 (n_treino~5116)
+   RandomForest   AUC=0.9984+/-0.0020 F1=0.9663+/-0.0188 (n_treino~5116)
+   MLP            AUC=0.9969+/-0.0038 F1=0.9458+/-0.0339 (n_treino~5116)
+
+=== (3) Injecao de ruido no conjunto de teste ===
+   {'nivel_ruido_sigma': 0.0, 'Clássico (Random Forest)': 0.9983, 'Clássico (SVM-RBF)': 0.9976, 'Híbrido (features + QSVC)': 0.9942}
+   {'nivel_ruido_sigma': 0.05, 'Clássico (Random Forest)': 0.9978, 'Clássico (SVM-RBF)': 0.9976, 'Híbrido (features + QSVC)': 0.9929}
+   {'nivel_ruido_sigma': 0.1, 'Clássico (Random Forest)': 0.9963, 'Clássico (SVM-RBF)': 0.9973, 'Híbrido (features + QSVC)': 0.9898}
+   {'nivel_ruido_sigma': 0.2, 'Clássico (Random Forest)': 0.9941, 'Clássico (SVM-RBF)': 0.9954, 'Híbrido (features + QSVC)': 0.9791}
+   {'nivel_ruido_sigma': 0.35, 'Clássico (Random Forest)': 0.9931, 'Clássico (SVM-RBF)': 0.9916, 'Híbrido (features + QSVC)': 0.9353}
+   {'nivel_ruido_sigma': 0.5, 'Clássico (Random Forest)': 0.9901, 'Clássico (SVM-RBF)': 0.9833, 'Híbrido (features + QSVC)': 0.8018}
+
+=== (4) Efeito NISQ no kernel quantico ===
+   kernel ideal calculado (1578x1578) em 58.0s
+   p_dep=0.00: 128->AUC 0.9917  512->AUC 0.9943  2048->AUC 0.9941  8192->AUC 0.9944  exato (statevector)->AUC 0.9943
+   p_dep=0.02: 128->AUC 0.9922  512->AUC 0.9941  2048->AUC 0.9941  8192->AUC 0.9943  exato (statevector)->AUC 0.9943
+   p_dep=0.05: 128->AUC 0.9922  512->AUC 0.9937  2048->AUC 0.9940  8192->AUC 0.9943  exato (statevector)->AUC 0.9943
+   p_dep=0.10: 128->AUC 0.9923  512->AUC 0.9938  2048->AUC 0.9940  8192->AUC 0.9943  exato (statevector)->AUC 0.9943
+   p_dep=0.20: 128->AUC 0.9923  512->AUC 0.9931  2048->AUC 0.9941  8192->AUC 0.9943  exato (statevector)->AUC 0.9942
+
+OK -> results/escalabilidade_ruido.json

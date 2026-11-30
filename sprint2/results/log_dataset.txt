@@ -1,0 +1,12 @@
+                       mean     std     min      50%      max
+tensao_V             220.00    1.84  212.96   220.00   227.81
+corrente_A            18.68    3.04    0.00    18.85    29.21
+temperatura_C         64.07   10.31   28.08    61.98   108.13
+rotacao_RPM         1748.35  165.14    0.00  1764.70  1802.10
+vibracao_mm_s          2.18    1.12    0.01     1.86     8.80
+pressao_bar            5.95    0.64    0.01     6.12     6.40
+eficiencia_pct        89.37    8.76    0.00    90.95    92.90
+thd_tensao_pct         2.39    0.83    0.24     2.22     7.53
+corrente_partida_A   140.06    9.14  120.20   145.70   148.60
+
+figuras + resumo do Sprint 2 gerados

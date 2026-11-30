@@ -1,0 +1,53 @@
+Faixa angular adotada: [0, pi/2]  |  melhor feature map: Fourier Feature Map (reps=2)
+treino pareado=1000  treino completo=3363  teste=2525
+cen.1 treino: [789, 211] | teste: [2105, 420]
+cen.2 treino: [80, 131, 789] | teste: [181, 239, 2105] ([np.str_('alerta'), np.str_('critico'), np.str_('normal')])
+
+=== CENARIO 1 - deteccao de anomalias ===
+  SVM-RBF (clássico)                                   F1m=0.9711 AUC=0.9976 t_tr=   0.11s t_inf=0.062ms
+  Random Forest (clássico)                             F1m=0.9695 AUC=0.9983 t_tr=   0.96s t_inf=0.074ms
+  Rede Neural MLP (clássico)                           F1m=0.9505 AUC=0.9968 t_tr=   0.39s t_inf=0.020ms
+  Híbrido: features clássicas + QSVC                   F1m=0.9333 AUC=0.9942 t_tr=  21.88s t_inf=14.877ms
+  Quântico puro: leitura instantânea + QSVC            F1m=0.8886 AUC=0.9575 t_tr=  21.31s t_inf=15.695ms
+  -- referencia: classico com conjunto de treino completo --
+  SVM-RBF (clássico, treino completo)                  F1m=0.9765 AUC=0.9986 t_tr=   0.20s t_inf=0.049ms
+  Random Forest (clássico, treino completo)            F1m=0.9746 AUC=0.9986 t_tr=   2.87s t_inf=0.063ms
+  Rede Neural MLP (clássico, treino completo)          F1m=0.9696 AUC=0.9979 t_tr=   1.66s t_inf=0.017ms
+
+=== CENARIO 2 - predicao de manutencao ===
+  Random Forest (clássico)                             F1m=0.8633 AUC=0.9932 t_tr=   1.49s t_inf=0.070ms
+  Gradient Boosting (clássico)                         F1m=0.8185 AUC=0.9893 t_tr=  12.41s t_inf=0.017ms
+  Rede Neural MLP (clássico)                           F1m=0.7896 AUC=0.9771 t_tr=   0.92s t_inf=0.016ms
+  Híbrido: features clássicas + QSVC                   F1m=0.8113 AUC=0.9734 t_tr=  46.28s t_inf=21.532ms
+  Quântico puro: leitura instantânea + QSVC            F1m=0.5276 AUC=0.8022 t_tr=  46.74s t_inf=21.733ms
+  -- referencia: classico com conjunto de treino completo --
+  Random Forest (clássico, treino completo)            F1m=0.8383 AUC=0.9944 t_tr=  10.22s t_inf=0.051ms
+  Gradient Boosting (clássico, treino completo)        F1m=0.8195 AUC=0.9894 t_tr=  47.34s t_inf=0.019ms
+  Rede Neural MLP (clássico, treino completo)          F1m=0.7942 AUC=0.9836 t_tr=   3.45s t_inf=0.016ms
+
+=== Robustez (cenario 1): amostras adversariais e SNR ===
+  Random Forest (clássico)                             recall_adv=0.9870 recall_visivel=0.9854 AUC(SNR baixo)=0.9975 AUC(SNR alto)=0.9997
+  Híbrido: features clássicas + QSVC                   recall_adv=0.9221 recall_visivel=0.9825 AUC(SNR baixo)=0.9976 AUC(SNR alto)=0.9984
+  Quântico puro: leitura instantânea + QSVC            recall_adv=0.2597 recall_visivel=0.8892 AUC(SNR baixo)=0.9363 AUC(SNR alto)=0.9507
+
+                                      modelo           familia  acuracia  precisao_macro  recall_macro  f1_macro  auc_roc  tempo_treino_s  tempo_inferencia_ms_amostra
+                         SVM-RBF (clássico)          classico    0.9838          0.9655        0.9769    0.9711   0.9976           0.113                       0.0622
+                   Random Forest (clássico)          classico    0.9826          0.9565        0.9838    0.9695   0.9983           0.963                       0.0738
+                 Rede Neural MLP (clássico)          classico    0.9715          0.9347        0.9686    0.9505   0.9968           0.394                       0.0202
+         Híbrido: features clássicas + QSVC           hibrido    0.9604          0.9083        0.9648    0.9333   0.9942          21.877                      14.8770
+  Quântico puro: leitura instantânea + QSVC          quantico    0.9406          0.9055        0.8738    0.8886   0.9575          21.306                      15.6950
+        SVM-RBF (clássico, treino completo) classico_completo    0.9869          0.9743        0.9788    0.9765   0.9986           0.199                       0.0494
+  Random Forest (clássico, treino completo) classico_completo    0.9857          0.9686        0.9810    0.9746   0.9986           2.875                       0.0631
+Rede Neural MLP (clássico, treino completo) classico_completo    0.9830          0.9649        0.9745    0.9696   0.9979           1.656                       0.0172
+
+                                        modelo           familia  acuracia  precisao_macro  recall_macro  f1_macro  auc_roc  tempo_treino_s  tempo_inferencia_ms_amostra
+                     Random Forest (clássico)          classico    0.9624          0.8581        0.8707    0.8633   0.9932           1.485                       0.0700
+                 Gradient Boosting (clássico)          classico    0.9493          0.8313        0.8179    0.8185   0.9893          12.407                       0.0171
+                   Rede Neural MLP (clássico)          classico    0.9335          0.7840        0.7960    0.7896   0.9771           0.925                       0.0157
+           Híbrido: features clássicas + QSVC           hibrido    0.9244          0.7815        0.8691    0.8113   0.9734          46.279                      21.5320
+    Quântico puro: leitura instantânea + QSVC          quantico    0.5438          0.6251        0.6256    0.5276   0.8022          46.736                      21.7334
+    Random Forest (clássico, treino completo) classico_completo    0.9576          0.8793        0.8232    0.8383   0.9944          10.220                       0.0510
+Gradient Boosting (clássico, treino completo) classico_completo    0.9501          0.8337        0.8133    0.8195   0.9894          47.344                       0.0190
+  Rede Neural MLP (clássico, treino completo) classico_completo    0.9398          0.8059        0.7849    0.7942   0.9836           3.447                       0.0158
+
+OK -> results/resultados_benchmark_sprint2.json

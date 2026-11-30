@@ -1,0 +1,134 @@
+{
+  "n_registros": 6000,
+  "n_ciclos": 8,
+  "periodo": [
+    "2026-04-06 06:00:00",
+    "2026-04-10 09:59:00"
+  ],
+  "regimes": {
+    "normal": 4163,
+    "degradacao": 930,
+    "parada_programada": 273,
+    "multivariada": 250,
+    "superaquecimento": 200,
+    "sobrecarga": 160,
+    "partida": 24
+  },
+  "cenario1": {
+    "0": 4870,
+    "1": 1130
+  },
+  "cenario2": {
+    "normal": 4870,
+    "critico": 707,
+    "alerta": 423
+  },
+  "n_adversarial": 203,
+  "pct_adversarial_das_anomalias": 17.96,
+  "snr_db": [
+    10.5,
+    28.7
+  ],
+  "drift_ganho_vibracao_max": 1.044,
+  "drift_offset_temp_max": 2.5,
+  "estatisticas": {
+    "tensao_V": {
+      "mean": 220.0,
+      "std": 1.84,
+      "min": 212.96,
+      "50%": 220.0,
+      "max": 227.81
+    },
+    "corrente_A": {
+      "mean": 18.68,
+      "std": 3.04,
+      "min": 0.0,
+      "50%": 18.85,
+      "max": 29.21
+    },
+    "temperatura_C": {
+      "mean": 64.07,
+      "std": 10.31,
+      "min": 28.08,
+      "50%": 61.98,
+      "max": 108.13
+    },
+    "rotacao_RPM": {
+      "mean": 1748.35,
+      "std": 165.14,
+      "min": 0.0,
+      "50%": 1764.7,
+      "max": 1802.1
+    },
+    "vibracao_mm_s": {
+      "mean": 2.18,
+      "std": 1.12,
+      "min": 0.01,
+      "50%": 1.86,
+      "max": 8.8
+    },
+    "pressao_bar": {
+      "mean": 5.95,
+      "std": 0.64,
+      "min": 0.01,
+      "50%": 6.12,
+      "max": 6.4
+    },
+    "eficiencia_pct": {
+      "mean": 89.37,
+      "std": 8.76,
+      "min": 0.0,
+      "50%": 90.95,
+      "max": 92.9
+    },
+    "thd_tensao_pct": {
+      "mean": 2.39,
+      "std": 0.83,
+      "min": 0.24,
+      "50%": 2.22,
+      "max": 7.53
+    },
+    "corrente_partida_A": {
+      "mean": 140.06,
+      "std": 9.14,
+      "min": 120.2,
+      "50%": 145.7,
+      "max": 148.6
+    }
+  },
+  "medias_por_classe": {
+    "alerta": {
+      "tensao_V": 220.21,
+      "corrente_A": 19.91,
+      "temperatura_C": 71.68,
+      "rotacao_RPM": 1757.64,
+      "vibracao_mm_s": 3.03,
+      "pressao_bar": 5.69,
+      "eficiencia_pct": 88.2,
+      "thd_tensao_pct": 2.73,
+      "corrente_partida_A": 141.75
+    },
+    "critico": {
+      "tensao_V": 218.62,
+      "corrente_A": 21.73,
+      "temperatura_C": 83.3,
+      "rotacao_RPM": 1750.32,
+      "vibracao_mm_s": 4.35,
+      "pressao_bar": 5.37,
+      "eficiencia_pct": 85.38,
+      "thd_tensao_pct": 3.77,
+      "corrente_partida_A": 140.71
+    },
+    "normal": {
+      "tensao_V": 220.18,
+      "corrente_A": 18.13,
+      "temperatura_C": 60.61,
+      "rotacao_RPM": 1747.26,
+      "vibracao_mm_s": 1.8,
+      "pressao_bar": 6.06,
+      "eficiencia_pct": 90.05,
+      "thd_tensao_pct": 2.16,
+      "corrente_partida_A": 139.82
+    }
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "faixa_adotada": {
+    "nome": "[0, pi/2]",
+    "lo": 0.0,
+    "hi": 1.5707963267948966
+  },
+  "faixas": [
+    {
+      "modelo": "ZZFeatureMap reps=2 escala=[-pi, pi] (especificado)",
+      "AUC": 0.9415586472118539,
+      "F1": 0.7233560090702947,
+      "acuracia": 0.9033663366336634,
+      "tempo_treino_s": 20.22,
+      "tempo_inferencia_ms_amostra": 11.2943,
+      "profundidade": 17,
+      "n_portas": 26,
+      "n_qubits": 4,
+      "faixa": "[-pi, pi] (especificado)",
+      "lo": -3.141592653589793,
+      "hi": 3.141592653589793,
+      "kernel_media_fora_diagonal": 0.11487901294357429,
+      "kernel_desvio_fora_diagonal": 0.16385692518089343
+    },
+    {
+      "modelo": "ZZFeatureMap reps=2 escala=[0, pi]",
+      "AUC": 0.989020472797195,
+      "F1": 0.8916761687571265,
+      "acuracia": 0.9623762376237623,
+      "tempo_treino_s": 9.76,
+      "tempo_inferencia_ms_amostra": 10.4203,
+      "profundidade": 17,
+      "n_portas": 26,
+      "n_qubits": 4,
+      "faixa": "[0, pi]",
+      "lo": 0.0,
+      "hi": 3.141592653589793,
+      "kernel_media_fora_diagonal": 0.4805315529158893,
+      "kernel_desvio_fora_diagonal": 0.35243001239606175
+    },
+    {
+      "modelo": "ZZFeatureMap reps=2 escala=[0, pi/2]",
+      "AUC": 0.9937676733401198,
+      "F1": 0.9152148664343787,
+      "acuracia": 0.9710891089108911,
+      "tempo_treino_s": 9.79,
+      "tempo_inferencia_ms_amostra": 10.5275,
+      "profundidade": 17,
+      "n_portas": 26,
+      "n_qubits": 4,
+      "faixa": "[0, pi/2]",
+      "lo": 0.0,
+      "hi": 1.5707963267948966,
+      "kernel_media_fora_diagonal": 0.6550423443783021,
+      "kernel_desvio_fora_diagonal": 0.34926118789882377
+    },
+    {
+      "modelo": "ZZFeatureMap reps=2 escala=[0, pi/4]",
+      "AUC": 0.9934916864608077,
+      "F1": 0.9150174621653085,
+      "acuracia": 0.9710891089108911,
+      "tempo_treino_s": 9.52,
+      "tempo_inferencia_ms_amostra": 10.5033,
+      "profundidade": 17,
+      "n_portas": 26,
+      "n_qubits": 4,
+      "faixa": "[0, pi/4]",
+      "lo": 0.0,
+      "hi": 0.7853981633974483,
+      "kernel_media_fora_diagonal": 0.6262086611649137,
+      "kernel_desvio_fora_diagonal": 0.3448978667610424
+    },
+    {
+      "modelo": "ZZFeatureMap reps=2 escala=[0, pi/8]",
+      "AUC": 0.9905825132903519,
+      "F1": 0.8917647058823529,
+      "acuracia": 0.9635643564356435,
+      "tempo_treino_s": 9.39,
+      "tempo_inferencia_ms_amostra": 10.4901,
+      "profundidade": 17,
+      "n_portas": 26,
+      "n_qubits": 4,
+      "faixa": "[0, pi/8]",
+      "lo": 0.0,
+      "hi": 0.39269908169872414,
+      "kernel_media_fora_diagonal": 0.8592725530681575,
+      "kernel_desvio_fora_diagonal": 0.19660178101984047
+    }
+  ],
+  "feature_maps": [
+    {
+      "modelo": "ZZFeatureMap (reps=1, linear)",
+      "AUC": 0.9948851939825811,
+      "F1": 0.9171528588098017,
+      "acuracia": 0.9718811881188119,
+      "tempo_treino_s": 9.18,
+      "tempo_inferencia_ms_amostra": 9.4084,
+      "profundidade": 10,
+      "n_portas": 13,
+      "n_qubits": 4
+    },
+    {
+      "modelo": "ZZFeatureMap (reps=2, linear)",
+      "AUC": 0.9937676733401198,
+      "F1": 0.9152148664343787,
+      "acuracia": 0.9710891089108911,
+      "tempo_treino_s": 9.76,
+      "tempo_inferencia_ms_amostra": 10.5673,
+      "profundidade": 17,
+      "n_portas": 26,
+      "n_qubits": 4
+    },
+    {
+      "modelo": "ZZFeatureMap (reps=2, full)",
+      "AUC": 0.9936817102137768,
+      "F1": 0.8993135011441648,
+      "acuracia": 0.9651485148514851,
+      "tempo_treino_s": 11.06,
+      "tempo_inferencia_ms_amostra": 12.0336,
+      "profundidade": 29,
+      "n_portas": 44,
+      "n_qubits": 4
+    },
+    {
+      "modelo": "PauliFeatureMap (Z,ZZ,ZZZ reps=2)",
+      "AUC": 0.9917792104965502,
+      "F1": 0.9005847953216374,
+      "acuracia": 0.9663366336633663,
+      "tempo_treino_s": 10.86,
+      "tempo_inferencia_ms_amostra": 11.8263,
+      "profundidade": 38,
+      "n_portas": 46,
+      "n_qubits": 4
+    },
+    {
+      "modelo": "Fourier Feature Map (reps=2)",
+      "AUC": 0.9949315688270558,
+      "F1": 0.9119047619047619,
+      "acuracia": 0.9706930693069307,
+      "tempo_treino_s": 9.36,
+      "tempo_inferencia_ms_amostra": 9.948,
+      "profundidade": 8,
+      "n_portas": 18,
+      "n_qubits": 4
+    },
+    {
+      "modelo": "Fourier Feature Map (reps=3)",
+      "AUC": 0.9941115258454927,
+      "F1": 0.8979118329466357,
+      "acuracia": 0.9651485148514851,
+      "tempo_treino_s": 9.73,
+      "tempo_inferencia_ms_amostra": 10.8052,
+      "profundidade": 11,
+      "n_portas": 25,
+      "n_qubits": 4
+    },
+    {
+      "modelo": "Amplitude Encoding (RawFeatureVector, 16 comp.)",
+      "AUC": 0.9146544508539759,
+      "F1": 0.6957787481804949,
+      "acuracia": 0.9172277227722773,
+      "tempo_treino_s": 8.4,
+      "tempo_inferencia_ms_amostra": 9.2991,
+      "profundidade": 24,
+      "n_portas": 30,
+      "n_qubits": 4,
+      "observacao": "PCA com 16 componentes; preparacao de estado exata"
+    }
+  ],
+  "n_treino_quantico": 1000,
+  "n_teste": 2525
+}

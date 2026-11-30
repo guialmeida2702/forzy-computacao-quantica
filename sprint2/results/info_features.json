@@ -1,0 +1,208 @@
+{
+  "janela_min": 15,
+  "passo_min": 1,
+  "protocolo_avaliacao": "hold-out por ciclo de producao (treino: ciclos 1-6, teste: ciclos 7-8)",
+  "ciclos_teste": [
+    7,
+    8
+  ],
+  "n_treino": 3363,
+  "n_teste": 2525,
+  "sobreposicao_pct": 93.33,
+  "busca_conjunta_tamanho_e_passo": true,
+  "criterio_selecao": "AUC dentro de 0,001 do maximo; desempate por F1 e por densidade temporal",
+  "n_configuracoes_avaliadas": 17,
+  "n_janelas": 5888,
+  "n_sensores": 9,
+  "n_features_classicas": 72,
+  "tempo_extracao_s": 0.0652,
+  "auc_particao_aleatoria": 0.9997,
+  "auc_holdout_por_ciclo": 0.9992,
+  "tempo_extracao_ms_por_janela": 0.01107,
+  "descritores": [
+    "media",
+    "desvio",
+    "rms",
+    "curtose",
+    "inclinacao",
+    "amplitude",
+    "entropia_espectral",
+    "energia_alta_freq"
+  ],
+  "sensores": [
+    "tensao_V",
+    "corrente_A",
+    "temperatura_C",
+    "rotacao_RPM",
+    "vibracao_mm_s",
+    "pressao_bar",
+    "eficiencia_pct",
+    "thd_tensao_pct",
+    "corrente_partida_A"
+  ],
+  "busca_janela": [
+    {
+      "janela": 5,
+      "passo": 1,
+      "sobreposicao_pct": 80.0,
+      "n_janelas": 5968,
+      "AUC": 0.9991719887955182,
+      "F1": 0.9727810650887574,
+      "tempo_s": 0.76
+    },
+    {
+      "janela": 5,
+      "passo": 3,
+      "sobreposicao_pct": 40.0,
+      "n_janelas": 1990,
+      "AUC": 0.9989316560835415,
+      "F1": 0.9527272727272728,
+      "tempo_s": 0.4
+    },
+    {
+      "janela": 10,
+      "passo": 1,
+      "sobreposicao_pct": 90.0,
+      "n_janelas": 5928,
+      "AUC": 0.9991134751773049,
+      "F1": 0.9716312056737588,
+      "tempo_s": 0.76
+    },
+    {
+      "janela": 10,
+      "passo": 3,
+      "sobreposicao_pct": 70.0,
+      "n_janelas": 1976,
+      "AUC": 0.9988092292465669,
+      "F1": 0.9645390070921985,
+      "tempo_s": 0.39
+    },
+    {
+      "janela": 10,
+      "passo": 5,
+      "sobreposicao_pct": 50.0,
+      "n_janelas": 1186,
+      "AUC": 0.9987623418161591,
+      "F1": 0.9595375722543352,
+      "tempo_s": 0.33
+    },
+    {
+      "janela": 15,
+      "passo": 1,
+      "sobreposicao_pct": 93.3,
+      "n_janelas": 5888,
+      "AUC": 0.9991890057685782,
+      "F1": 0.9761904761904762,
+      "tempo_s": 0.7
+    },
+    {
+      "janela": 15,
+      "passo": 3,
+      "sobreposicao_pct": 80.0,
+      "n_janelas": 1965,
+      "AUC": 0.99932092555332,
+      "F1": 0.9722222222222222,
+      "tempo_s": 0.41
+    },
+    {
+      "janela": 15,
+      "passo": 5,
+      "sobreposicao_pct": 66.7,
+      "n_janelas": 1178,
+      "AUC": 0.9989660472264915,
+      "F1": 0.9642857142857143,
+      "tempo_s": 0.32
+    },
+    {
+      "janela": 20,
+      "passo": 1,
+      "sobreposicao_pct": 95.0,
+      "n_janelas": 5848,
+      "AUC": 0.9990311399022617,
+      "F1": 0.958968347010551,
+      "tempo_s": 0.69
+    },
+    {
+      "janela": 20,
+      "passo": 3,
+      "sobreposicao_pct": 85.0,
+      "n_janelas": 1950,
+      "AUC": 0.9972475757298249,
+      "F1": 0.924187725631769,
+      "tempo_s": 0.39
+    },
+    {
+      "janela": 20,
+      "passo": 5,
+      "sobreposicao_pct": 75.0,
+      "n_janelas": 1170,
+      "AUC": 0.9989189948055595,
+      "F1": 0.9585798816568047,
+      "tempo_s": 0.36
+    },
+    {
+      "janela": 30,
+      "passo": 1,
+      "sobreposicao_pct": 96.7,
+      "n_janelas": 5768,
+      "AUC": 0.9981703958691911,
+      "F1": 0.964622641509434,
+      "tempo_s": 0.72
+    },
+    {
+      "janela": 30,
+      "passo": 3,
+      "sobreposicao_pct": 90.0,
+      "n_janelas": 1925,
+      "AUC": 0.9980863441518678,
+      "F1": 0.9507042253521126,
+      "tempo_s": 0.41
+    },
+    {
+      "janela": 30,
+      "passo": 5,
+      "sobreposicao_pct": 83.3,
+      "n_janelas": 1154,
+      "AUC": 0.9987384833451454,
+      "F1": 0.9651162790697675,
+      "tempo_s": 0.38
+    },
+    {
+      "janela": 45,
+      "passo": 1,
+      "sobreposicao_pct": 97.8,
+      "n_janelas": 5648,
+      "AUC": 0.9982716264990104,
+      "F1": 0.943127962085308,
+      "tempo_s": 0.76
+    },
+    {
+      "janela": 45,
+      "passo": 3,
+      "sobreposicao_pct": 93.3,
+      "n_janelas": 1885,
+      "AUC": 0.9983119304059651,
+      "F1": 0.9614035087719298,
+      "tempo_s": 0.41
+    },
+    {
+      "janela": 45,
+      "passo": 5,
+      "sobreposicao_pct": 88.9,
+      "n_janelas": 1130,
+      "AUC": 0.998360419962606,
+      "F1": 0.9523809523809523,
+      "tempo_s": 0.34
+    }
+  ],
+  "dist_cenario1": {
+    "0": 4758,
+    "1": 1130
+  },
+  "dist_cenario2": {
+    "alerta": 423,
+    "critico": 707,
+    "normal": 4758
+  },
+  "n_adversarial_janelas": 203
+}

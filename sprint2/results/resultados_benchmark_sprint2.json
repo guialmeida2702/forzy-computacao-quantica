@@ -1,0 +1,742 @@
+{
+  "config": {
+    "seed": 42,
+    "n_qubits": 4,
+    "n_treino_pareado": 1000,
+    "n_treino_completo": 3363,
+    "n_teste": 2525,
+    "faixa_angular": "[0, pi/2]",
+    "feature_map": "ZZFeatureMap(reps=2, linear)",
+    "protocolo": "hold-out por ciclo (treino 1-6, teste 7-8)",
+    "classes_cen2": [
+      "alerta",
+      "critico",
+      "normal"
+    ],
+    "balanceamento": "SMOTE aplicado somente ao conjunto de treino"
+  },
+  "cenario1": [
+    {
+      "modelo": "SVM-RBF (clássico)",
+      "familia": "classico",
+      "acuracia": 0.9837623762376237,
+      "auc_roc": 0.9976337518380274,
+      "f1_macro": 0.9710827334100364,
+      "precisao_macro": 0.9654760905947655,
+      "recall_macro": 0.9769200316706255,
+      "tempo_treino_s": 0.113,
+      "tempo_inferencia_ms_amostra": 0.0622,
+      "matriz_confusao": [
+        [
+          2078,
+          27
+        ],
+        [
+          14,
+          406
+        ]
+      ],
+      "precisao": 0.9376443418013857,
+      "recall": 0.9666666666666667,
+      "f1": 0.9519343493552169,
+      "por_classe": {
+        "normal": {
+          "precision": 0.9933078393881453,
+          "recall": 0.9871733966745844,
+          "f1-score": 0.9902311174648558,
+          "support": 2105.0
+        },
+        "anomalia": {
+          "precision": 0.9376443418013857,
+          "recall": 0.9666666666666667,
+          "f1-score": 0.9519343493552169,
+          "support": 420.0
+        }
+      }
+    },
+    {
+      "modelo": "Random Forest (clássico)",
+      "familia": "classico",
+      "acuracia": 0.9825742574257426,
+      "auc_roc": 0.998268295441692,
+      "f1_macro": 0.9695049648442475,
+      "precisao_macro": 0.9565174237670171,
+      "recall_macro": 0.9838310145911096,
+      "tempo_treino_s": 0.963,
+      "tempo_inferencia_ms_amostra": 0.0738,
+      "matriz_confusao": [
+        [
+          2067,
+          38
+        ],
+        [
+          6,
+          414
+        ]
+      ],
+      "precisao": 0.915929203539823,
+      "recall": 0.9857142857142858,
+      "f1": 0.9495412844036697,
+      "por_classe": {
+        "normal": {
+          "precision": 0.9971056439942113,
+          "recall": 0.9819477434679335,
+          "f1-score": 0.9894686452848253,
+          "support": 2105.0
+        },
+        "anomalia": {
+          "precision": 0.915929203539823,
+          "recall": 0.9857142857142858,
+          "f1-score": 0.9495412844036697,
+          "support": 420.0
+        }
+      }
+    },
+    {
+      "modelo": "Rede Neural MLP (clássico)",
+      "familia": "classico",
+      "acuracia": 0.9714851485148515,
+      "auc_roc": 0.9968114466689288,
+      "f1_macro": 0.9505464373849348,
+      "precisao_macro": 0.934676206004369,
+      "recall_macro": 0.9686036647438072,
+      "tempo_treino_s": 0.394,
+      "tempo_inferencia_ms_amostra": 0.0202,
+      "matriz_confusao": [
+        [
+          2048,
+          57
+        ],
+        [
+          15,
+          405
+        ]
+      ],
+      "precisao": 0.8766233766233766,
+      "recall": 0.9642857142857143,
+      "f1": 0.9183673469387755,
+      "por_classe": {
+        "normal": {
+          "precision": 0.9927290353853612,
+          "recall": 0.9729216152019002,
+          "f1-score": 0.982725527831094,
+          "support": 2105.0
+        },
+        "anomalia": {
+          "precision": 0.8766233766233766,
+          "recall": 0.9642857142857143,
+          "f1-score": 0.9183673469387755,
+          "support": 420.0
+        }
+      }
+    },
+    {
+      "modelo": "Híbrido: features clássicas + QSVC",
+      "familia": "hibrido",
+      "acuracia": 0.9603960396039604,
+      "auc_roc": 0.9941771292840176,
+      "f1_macro": 0.9333200237459939,
+      "precisao_macro": 0.9083332008458005,
+      "recall_macro": 0.9648116728876823,
+      "tempo_treino_s": 21.877,
+      "tempo_inferencia_ms_amostra": 14.877,
+      "matriz_confusao": [
+        [
+          2017,
+          88
+        ],
+        [
+          12,
+          408
+        ]
+      ],
+      "precisao": 0.8225806451612904,
+      "recall": 0.9714285714285714,
+      "f1": 0.8908296943231441,
+      "por_classe": {
+        "normal": {
+          "precision": 0.9940857565303105,
+          "recall": 0.9581947743467933,
+          "f1-score": 0.9758103531688437,
+          "support": 2105.0
+        },
+        "anomalia": {
+          "precision": 0.8225806451612904,
+          "recall": 0.9714285714285714,
+          "f1-score": 0.8908296943231441,
+          "support": 420.0
+        }
+      }
+    },
+    {
+      "modelo": "Quântico puro: leitura instantânea + QSVC",
+      "familia": "quantico",
+      "acuracia": 0.9405940594059405,
+      "auc_roc": 0.9574663499604117,
+      "f1_macro": 0.8886029411764707,
+      "precisao_macro": 0.9054870568028462,
+      "recall_macro": 0.8738406288881349,
+      "tempo_treino_s": 21.306,
+      "tempo_inferencia_ms_amostra": 15.695,
+      "matriz_confusao": [
+        [
+          2050,
+          55
+        ],
+        [
+          95,
+          325
+        ]
+      ],
+      "precisao": 0.8552631578947368,
+      "recall": 0.7738095238095238,
+      "f1": 0.8125,
+      "por_classe": {
+        "normal": {
+          "precision": 0.9557109557109557,
+          "recall": 0.9738717339667459,
+          "f1-score": 0.9647058823529412,
+          "support": 2105.0
+        },
+        "anomalia": {
+          "precision": 0.8552631578947368,
+          "recall": 0.7738095238095238,
+          "f1-score": 0.8125,
+          "support": 420.0
+        }
+      }
+    },
+    {
+      "modelo": "SVM-RBF (clássico, treino completo)",
+      "familia": "classico_completo",
+      "acuracia": 0.9869306930693069,
+      "auc_roc": 0.9985895260717114,
+      "f1_macro": 0.9765494726621591,
+      "precisao_macro": 0.9743137254901961,
+      "recall_macro": 0.9788202692003167,
+      "tempo_treino_s": 0.199,
+      "tempo_inferencia_ms_amostra": 0.0494,
+      "matriz_confusao": [
+        [
+          2086,
+          19
+        ],
+        [
+          14,
+          406
+        ]
+      ],
+      "precisao": 0.9552941176470588,
+      "recall": 0.9666666666666667,
+      "f1": 0.9609467455621302,
+      "por_classe": {
+        "normal": {
+          "precision": 0.9933333333333333,
+          "recall": 0.9909738717339668,
+          "f1-score": 0.9921521997621878,
+          "support": 2105.0
+        },
+        "anomalia": {
+          "precision": 0.9552941176470588,
+          "recall": 0.9666666666666667,
+          "f1-score": 0.9609467455621302,
+          "support": 420.0
+        }
+      }
+    },
+    {
+      "modelo": "Random Forest (clássico, treino completo)",
+      "familia": "classico_completo",
+      "acuracia": 0.9857425742574257,
+      "auc_roc": 0.9986161067752517,
+      "f1_macro": 0.9746329168182923,
+      "precisao_macro": 0.9685678362611764,
+      "recall_macro": 0.9809665196244768,
+      "tempo_treino_s": 2.875,
+      "tempo_inferencia_ms_amostra": 0.0631,
+      "matriz_confusao": [
+        [
+          2080,
+          25
+        ],
+        [
+          11,
+          409
+        ]
+      ],
+      "precisao": 0.9423963133640553,
+      "recall": 0.9738095238095238,
+      "f1": 0.9578454332552693,
+      "por_classe": {
+        "normal": {
+          "precision": 0.9947393591582975,
+          "recall": 0.9881235154394299,
+          "f1-score": 0.9914204003813155,
+          "support": 2105.0
+        },
+        "anomalia": {
+          "precision": 0.9423963133640553,
+          "recall": 0.9738095238095238,
+          "f1-score": 0.9578454332552693,
+          "support": 420.0
+        }
+      }
+    },
+    {
+      "modelo": "Rede Neural MLP (clássico, treino completo)",
+      "familia": "classico_completo",
+      "acuracia": 0.982970297029703,
+      "auc_roc": 0.9978577084040267,
+      "f1_macro": 0.969615338440214,
+      "precisao_macro": 0.9648570548490107,
+      "recall_macro": 0.9745390792896731,
+      "tempo_treino_s": 1.656,
+      "tempo_inferencia_ms_amostra": 0.0172,
+      "matriz_confusao": [
+        [
+          2078,
+          27
+        ],
+        [
+          16,
+          404
+        ]
+      ],
+      "precisao": 0.9373549883990719,
+      "recall": 0.9619047619047619,
+      "f1": 0.9494712103407755,
+      "por_classe": {
+        "normal": {
+          "precision": 0.9923591212989494,
+          "recall": 0.9871733966745844,
+          "f1-score": 0.9897594665396523,
+          "support": 2105.0
+        },
+        "anomalia": {
+          "precision": 0.9373549883990719,
+          "recall": 0.9619047619047619,
+          "f1-score": 0.9494712103407755,
+          "support": 420.0
+        }
+      }
+    }
+  ],
+  "cenario2": [
+    {
+      "modelo": "Random Forest (clássico)",
+      "familia": "classico",
+      "acuracia": 0.9623762376237623,
+      "auc_roc": 0.9931659479148217,
+      "f1_macro": 0.8633289843052022,
+      "precisao_macro": 0.8581141559443056,
+      "recall_macro": 0.8706738291815285,
+      "tempo_treino_s": 1.485,
+      "tempo_inferencia_ms_amostra": 0.07,
+      "matriz_confusao": [
+        [
+          130,
+          47,
+          4
+        ],
+        [
+          22,
+          216,
+          1
+        ],
+        [
+          18,
+          3,
+          2084
+        ]
+      ],
+      "por_classe": {
+        "alerta": {
+          "precision": 0.7647058823529411,
+          "recall": 0.7182320441988951,
+          "f1-score": 0.7407407407407407,
+          "support": 181.0
+        },
+        "critico": {
+          "precision": 0.8120300751879699,
+          "recall": 0.9037656903765691,
+          "f1-score": 0.8554455445544554,
+          "support": 239.0
+        },
+        "normal": {
+          "precision": 0.9976065102920058,
+          "recall": 0.9900237529691212,
+          "f1-score": 0.9938006676204101,
+          "support": 2105.0
+        }
+      }
+    },
+    {
+      "modelo": "Gradient Boosting (clássico)",
+      "familia": "classico",
+      "acuracia": 0.9493069306930693,
+      "auc_roc": 0.9893039121307711,
+      "f1_macro": 0.8185491591403989,
+      "precisao_macro": 0.831303103550347,
+      "recall_macro": 0.8178697655252476,
+      "tempo_treino_s": 12.407,
+      "tempo_inferencia_ms_amostra": 0.0171,
+      "matriz_confusao": [
+        [
+          101,
+          60,
+          20
+        ],
+        [
+          15,
+          217,
+          7
+        ],
+        [
+          21,
+          5,
+          2079
+        ]
+      ],
+      "por_classe": {
+        "alerta": {
+          "precision": 0.7372262773722628,
+          "recall": 0.5580110497237569,
+          "f1-score": 0.6352201257861635,
+          "support": 181.0
+        },
+        "critico": {
+          "precision": 0.7695035460992907,
+          "recall": 0.9079497907949791,
+          "f1-score": 0.8330134357005758,
+          "support": 239.0
+        },
+        "normal": {
+          "precision": 0.9871794871794872,
+          "recall": 0.9876484560570071,
+          "f1-score": 0.9874139159344574,
+          "support": 2105.0
+        }
+      }
+    },
+    {
+      "modelo": "Rede Neural MLP (clássico)",
+      "familia": "classico",
+      "acuracia": 0.9334653465346535,
+      "auc_roc": 0.9770685227303669,
+      "f1_macro": 0.78957749356171,
+      "precisao_macro": 0.7840356359110682,
+      "recall_macro": 0.7959852015105685,
+      "tempo_treino_s": 0.925,
+      "tempo_inferencia_ms_amostra": 0.0157,
+      "matriz_confusao": [
+        [
+          116,
+          31,
+          34
+        ],
+        [
+          54,
+          184,
+          1
+        ],
+        [
+          28,
+          20,
+          2057
+        ]
+      ],
+      "por_classe": {
+        "alerta": {
+          "precision": 0.5858585858585859,
+          "recall": 0.6408839779005525,
+          "f1-score": 0.6121372031662269,
+          "support": 181.0
+        },
+        "critico": {
+          "precision": 0.7829787234042553,
+          "recall": 0.7698744769874477,
+          "f1-score": 0.7763713080168776,
+          "support": 239.0
+        },
+        "normal": {
+          "precision": 0.9832695984703633,
+          "recall": 0.9771971496437054,
+          "f1-score": 0.9802239695020253,
+          "support": 2105.0
+        }
+      }
+    },
+    {
+      "modelo": "Híbrido: features clássicas + QSVC",
+      "familia": "hibrido",
+      "acuracia": 0.9243564356435644,
+      "auc_roc": 0.9734211492150653,
+      "f1_macro": 0.8113316906453232,
+      "precisao_macro": 0.781482790779035,
+      "recall_macro": 0.8691176351350153,
+      "tempo_treino_s": 46.279,
+      "tempo_inferencia_ms_amostra": 21.532,
+      "matriz_confusao": [
+        [
+          155,
+          20,
+          6
+        ],
+        [
+          44,
+          193,
+          2
+        ],
+        [
+          99,
+          20,
+          1986
+        ]
+      ],
+      "por_classe": {
+        "alerta": {
+          "precision": 0.5201342281879194,
+          "recall": 0.856353591160221,
+          "f1-score": 0.6471816283924844,
+          "support": 181.0
+        },
+        "critico": {
+          "precision": 0.8283261802575107,
+          "recall": 0.8075313807531381,
+          "f1-score": 0.8177966101694916,
+          "support": 239.0
+        },
+        "normal": {
+          "precision": 0.995987963891675,
+          "recall": 0.9434679334916865,
+          "f1-score": 0.9690168333739937,
+          "support": 2105.0
+        }
+      }
+    },
+    {
+      "modelo": "Quântico puro: leitura instantânea + QSVC",
+      "familia": "quantico",
+      "acuracia": 0.5437623762376238,
+      "auc_roc": 0.8021930998730102,
+      "f1_macro": 0.5276350799653896,
+      "precisao_macro": 0.6250652954280772,
+      "recall_macro": 0.625642803276082,
+      "tempo_treino_s": 46.736,
+      "tempo_inferencia_ms_amostra": 21.7334,
+      "matriz_confusao": [
+        [
+          125,
+          35,
+          21
+        ],
+        [
+          73,
+          160,
+          6
+        ],
+        [
+          1011,
+          6,
+          1088
+        ]
+      ],
+      "por_classe": {
+        "alerta": {
+          "precision": 0.10339123242349049,
+          "recall": 0.6906077348066298,
+          "f1-score": 0.17985611510791366,
+          "support": 181.0
+        },
+        "critico": {
+          "precision": 0.7960199004975125,
+          "recall": 0.6694560669456067,
+          "f1-score": 0.7272727272727273,
+          "support": 239.0
+        },
+        "normal": {
+          "precision": 0.9757847533632287,
+          "recall": 0.5168646080760095,
+          "f1-score": 0.675776397515528,
+          "support": 2105.0
+        }
+      }
+    },
+    {
+      "modelo": "Random Forest (clássico, treino completo)",
+      "familia": "classico_completo",
+      "acuracia": 0.9576237623762376,
+      "auc_roc": 0.9943829052294239,
+      "f1_macro": 0.8383405441850783,
+      "precisao_macro": 0.8793167281737967,
+      "recall_macro": 0.8232209547395177,
+      "tempo_treino_s": 10.22,
+      "tempo_inferencia_ms_amostra": 0.051,
+      "matriz_confusao": [
+        [
+          100,
+          56,
+          25
+        ],
+        [
+          11,
+          220,
+          8
+        ],
+        [
+          5,
+          2,
+          2098
+        ]
+      ],
+      "por_classe": {
+        "alerta": {
+          "precision": 0.8620689655172413,
+          "recall": 0.5524861878453039,
+          "f1-score": 0.6734006734006734,
+          "support": 181.0
+        },
+        "critico": {
+          "precision": 0.7913669064748201,
+          "recall": 0.9205020920502092,
+          "f1-score": 0.851063829787234,
+          "support": 239.0
+        },
+        "normal": {
+          "precision": 0.984514312529329,
+          "recall": 0.9966745843230403,
+          "f1-score": 0.9905571293673276,
+          "support": 2105.0
+        }
+      }
+    },
+    {
+      "modelo": "Gradient Boosting (clássico, treino completo)",
+      "familia": "classico_completo",
+      "acuracia": 0.95009900990099,
+      "auc_roc": 0.9894137587141874,
+      "f1_macro": 0.8194803937566769,
+      "precisao_macro": 0.8336627360052976,
+      "recall_macro": 0.8133454981802605,
+      "tempo_treino_s": 47.344,
+      "tempo_inferencia_ms_amostra": 0.019,
+      "matriz_confusao": [
+        [
+          104,
+          54,
+          23
+        ],
+        [
+          23,
+          209,
+          7
+        ],
+        [
+          15,
+          4,
+          2086
+        ]
+      ],
+      "por_classe": {
+        "alerta": {
+          "precision": 0.7323943661971831,
+          "recall": 0.574585635359116,
+          "f1-score": 0.6439628482972136,
+          "support": 181.0
+        },
+        "critico": {
+          "precision": 0.7827715355805244,
+          "recall": 0.8744769874476988,
+          "f1-score": 0.8260869565217391,
+          "support": 239.0
+        },
+        "normal": {
+          "precision": 0.9858223062381852,
+          "recall": 0.9909738717339668,
+          "f1-score": 0.988391376451078,
+          "support": 2105.0
+        }
+      }
+    },
+    {
+      "modelo": "Rede Neural MLP (clássico, treino completo)",
+      "familia": "classico_completo",
+      "acuracia": 0.9398019801980197,
+      "auc_roc": 0.983609302300732,
+      "f1_macro": 0.7942460888087056,
+      "precisao_macro": 0.8059369094489822,
+      "recall_macro": 0.7849190344182037,
+      "tempo_treino_s": 3.447,
+      "tempo_inferencia_ms_amostra": 0.0158,
+      "matriz_confusao": [
+        [
+          116,
+          25,
+          40
+        ],
+        [
+          64,
+          173,
+          2
+        ],
+        [
+          9,
+          12,
+          2084
+        ]
+      ],
+      "por_classe": {
+        "alerta": {
+          "precision": 0.6137566137566137,
+          "recall": 0.6408839779005525,
+          "f1-score": 0.6270270270270271,
+          "support": 181.0
+        },
+        "critico": {
+          "precision": 0.8238095238095238,
+          "recall": 0.7238493723849372,
+          "f1-score": 0.7706013363028953,
+          "support": 239.0
+        },
+        "normal": {
+          "precision": 0.980244590780809,
+          "recall": 0.9900237529691212,
+          "f1-score": 0.9851099030961947,
+          "support": 2105.0
+        }
+      }
+    }
+  ],
+  "robustez_cenario1": [
+    {
+      "modelo": "Random Forest (clássico)",
+      "recall_anomalias_visiveis": 0.9854227405247813,
+      "recall_anomalias_adversariais": 0.987012987012987,
+      "n_adversariais": 77,
+      "f1_snr_baixo(<=17dB)": 0.9214659685863874,
+      "f1_snr_alto(>=23dB)": 0.989247311827957,
+      "auc_snr_baixo": 0.9975471932439146,
+      "auc_snr_alto": 0.9997203792673937
+    },
+    {
+      "modelo": "Híbrido: features clássicas + QSVC",
+      "recall_anomalias_visiveis": 0.9825072886297376,
+      "recall_anomalias_adversariais": 0.922077922077922,
+      "n_adversariais": 77,
+      "f1_snr_baixo(<=17dB)": 0.8036529680365296,
+      "f1_snr_alto(>=23dB)": 0.9354838709677419,
+      "auc_snr_baixo": 0.9975885908262957,
+      "auc_snr_alto": 0.9983604057042629
+    },
+    {
+      "modelo": "Quântico puro: leitura instantânea + QSVC",
+      "recall_anomalias_visiveis": 0.8892128279883382,
+      "recall_anomalias_adversariais": 0.2597402597402597,
+      "n_adversariais": 77,
+      "f1_snr_baixo(<=17dB)": 0.7953216374269005,
+      "f1_snr_alto(>=23dB)": 0.7453416149068323,
+      "auc_snr_baixo": 0.9362994701109454,
+      "auc_snr_alto": 0.9507104908614861
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+treino de implantacao=1500  teste=2525
+
+Cenario 1 - deteccao de anomalias
+  cen1_hibrido_qsvc                  f1m=0.9338 t_tr=45.0s t_inf=20.689ms/amostra
+  cen1_quantico_puro_qsvc            f1m=0.9006 t_tr=44.3s t_inf=20.511ms/amostra
+  cen1_classico_rf                   f1m=0.9748 t_tr=2.0s t_inf=0.040ms/amostra
+
+Cenario 2 - predicao de manutencao
+  cen2_hibrido_qsvc                  f1m=0.8249 t_tr=98.2s t_inf=29.552ms/amostra
+  cen2_classico_rf                   f1m=0.8525 t_tr=3.5s t_inf=0.036ms/amostra
+
+Cenario 2 - VQC variacional (subconjunto reduzido por custo de simulacao)
+  cen2_vqc  acc=0.8745 f1m=0.6549 t=1112s
+
+Artefatos exportados para /home/claude/forzy/sprint3/modelos
+               artefato  cenario  n_treino  tempo_treino_s  tempo_inferencia_ms_amostra  acuracia_teste  f1_macro_teste  auc_teste  f1_teste  n_vetores_suporte  auc_ovr_teste  n_treino_original  maxiter  n_parametros  perda_inicial  perda_final
+      cen1_hibrido_qsvc        1      1500           44.97                      20.6892        0.961980        0.933825   0.991023  0.890661              253.0            NaN                NaN      NaN           NaN            NaN          NaN
+cen1_quantico_puro_qsvc        1      1500           44.27                      20.5115        0.945743        0.900563   0.952713  0.833536              456.0            NaN                NaN      NaN           NaN            NaN          NaN
+       cen1_classico_rf        1      1500            2.01                       0.0399        0.985743        0.974820   0.998157  0.958237                NaN            NaN                NaN      NaN           NaN            NaN          NaN
+      cen2_hibrido_qsvc        2      1500           98.23                      29.5522        0.935446        0.824937        NaN       NaN              988.0       0.981757                NaN      NaN           NaN            NaN          NaN
+       cen2_classico_rf        2      1500            3.52                       0.0364        0.961188        0.852459        NaN       NaN                NaN       0.994009                NaN      NaN           NaN            NaN          NaN
+               cen2_vqc        2      1182         1111.60                       6.2418        0.874455        0.654939        NaN       NaN                NaN            NaN              500.0    300.0          12.0       1.454904     0.980422
+FIM_S2B

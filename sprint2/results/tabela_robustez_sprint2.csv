@@ -1,0 +1,4 @@
+modelo,recall_anomalias_visiveis,recall_anomalias_adversariais,n_adversariais,f1_snr_baixo(<=17dB),f1_snr_alto(>=23dB),auc_snr_baixo,auc_snr_alto
+Random Forest (clássico),0.9854,0.987,77,0.9215,0.9892,0.9975,0.9997
+Híbrido: features clássicas + QSVC,0.9825,0.9221,77,0.8037,0.9355,0.9976,0.9984
+Quântico puro: leitura instantânea + QSVC,0.8892,0.2597,77,0.7953,0.7453,0.9363,0.9507

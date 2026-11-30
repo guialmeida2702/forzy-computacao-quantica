@@ -1,0 +1,6 @@
+modelo,AUC,F1,acuracia,tempo_treino_s,tempo_inferencia_ms_amostra,profundidade,n_portas,n_qubits,faixa,lo,hi,kernel_media_fora_diagonal,kernel_desvio_fora_diagonal
+"ZZFeatureMap reps=2 escala=[-pi, pi] (especificado)",0.9416,0.7234,0.9034,20.22,11.2943,17,26,4,"[-pi, pi] (especificado)",-3.1416,3.1416,0.1149,0.1639
+"ZZFeatureMap reps=2 escala=[0, pi]",0.989,0.8917,0.9624,9.76,10.4203,17,26,4,"[0, pi]",0.0,3.1416,0.4805,0.3524
+"ZZFeatureMap reps=2 escala=[0, pi/2]",0.9938,0.9152,0.9711,9.79,10.5275,17,26,4,"[0, pi/2]",0.0,1.5708,0.655,0.3493
+"ZZFeatureMap reps=2 escala=[0, pi/4]",0.9935,0.915,0.9711,9.52,10.5033,17,26,4,"[0, pi/4]",0.0,0.7854,0.6262,0.3449
+"ZZFeatureMap reps=2 escala=[0, pi/8]",0.9906,0.8918,0.9636,9.39,10.4901,17,26,4,"[0, pi/8]",0.0,0.3927,0.8593,0.1966
