@@ -1,15 +1,13 @@
 #!/usr/bin/env bash
 # ---------------------------------------------------------------------------
-# Publica este projeto no GitHub, no repositório
+# Sincroniza esta pasta com o repositorio ja publicado
 #   https://github.com/guialmeida2702/forzy-computacao-quantica
-# O README.md descreve esse repositório como "pronto para publicar"; depois do
-# push, atualize o link lá e em relatorios/gerar_documentacao_final.py.
 #
 # Uso:  bash subir_no_github.sh
 #
-# Precisa de: git. Se o GitHub CLI (gh) estiver instalado e autenticado, o
-# script cria o repositório sozinho; se não estiver, ele avisa e você cria o
-# repositório vazio pelo site antes de rodar de novo.
+# Na primeira vez o script inicializa o repositorio local, registra o commit e
+# liga a pasta ao repositorio; depois disso, basta rodar de novo para enviar as
+# alteracoes. Precisa de git autenticado.
 # ---------------------------------------------------------------------------
 set -euo pipefail
 
@@ -52,16 +50,15 @@ fi
 # 2. repositório remoto -------------------------------------------------------
 if ! git remote get-url origin >/dev/null 2>&1; then
   if command -v gh >/dev/null 2>&1 && gh auth status >/dev/null 2>&1; then
-    echo "==> criando o repositório público $USUARIO/$REPO"
-    gh repo create "$USUARIO/$REPO" --public --description "$DESCRICAO" --source . --remote origin
+    echo "==> ligando esta pasta ao repositório $USUARIO/$REPO"
+    git remote add origin "https://github.com/$USUARIO/$REPO.git"
   else
     echo
     echo "O GitHub CLI (gh) não está instalado ou não está autenticado."
-    echo "Crie o repositório VAZIO pelo site — sem README, sem .gitignore, sem licença:"
+    echo "Ligue esta pasta ao repositório à mão e rode de novo:"
     echo
-    echo "    https://github.com/new?name=$REPO&visibility=public"
+    echo "    git remote add origin https://github.com/$USUARIO/$REPO.git"
     echo
-    echo "Depois rode de novo:  bash subir_no_github.sh"
     exit 1
   fi
 fi
@@ -73,7 +70,5 @@ git push -u origin main
 echo
 echo "Pronto. O projeto está em https://github.com/$USUARIO/$REPO"
 echo
-echo "Falta um passo: apontar os documentos para esse endereço."
-echo "  1. README.md — na tabela \"Repositórios\", troque o nome por um link."
-echo "  2. relatorios/gerar_documentacao_final.py — a constante URL_REPO,"
+echo "O README.md e a Documentação Final já apontam para esse endereço."
 echo "     e depois:  cd relatorios && python3 gerar_documentacao_final.py"

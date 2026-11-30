@@ -8,28 +8,21 @@ Quatro sprints, do primeiro experimento ao produto publicado e à documentação
 | **Aluno** | Guilherme Almeida — RM 563972 |
 | **Turma** | 2TIAPY · 2026 |
 | **Disciplina** | Computação Quântica e IA — Challenge FORZY |
+| **Repositório deste projeto** | https://github.com/guialmeida2702/forzy-computacao-quantica |
 | **Produto publicado** | https://forzy-digital-twin.streamlit.app |
-| **Repositório no GitHub** | https://github.com/guialmeida2702/forzy-digital-twin |
 
 ---
 
 ## Repositórios
 
-| Repositório | O que contém | Situação |
-|---|---|---|
-| [forzy-digital-twin](https://github.com/guialmeida2702/forzy-digital-twin) | o pacote de publicação do produto, com estrutura plana, que alimenta o aplicativo no ar | **publicado** |
-| `forzy-computacao-quantica` | o projeto completo das quatro sprints: código, datasets, resultados, figuras e os quatro documentos | pronto para publicar |
+| Repositório | O que contém |
+|---|---|
+| **[forzy-computacao-quantica](https://github.com/guialmeida2702/forzy-computacao-quantica)** | **este repositório** — o projeto completo das quatro sprints: código, datasets, resultados, figuras e os quatro documentos |
+| [forzy-digital-twin](https://github.com/guialmeida2702/forzy-digital-twin) | o pacote de publicação do produto, com estrutura plana, que alimenta o aplicativo no ar |
 
-O primeiro é um recorte do segundo: os mesmos artefatos `.pkl`, o mesmo
+O segundo é um recorte do primeiro: os mesmos artefatos `.pkl`, o mesmo
 `forzy_qml/features.py` e a mesma lógica de inferência, reorganizados para o deploy.
 A diferença entre eles está documentada na seção 3 da Documentação Final.
-
-> **Para publicar o projeto completo:** de dentro desta pasta, rode
-> `bash subir_no_github.sh`. O script inicializa o repositório local, cria o
-> repositório público `forzy-computacao-quantica` e faz o push; se o GitHub CLI
-> não estiver instalado e autenticado, ele diz exatamente o que fazer à mão.
-> Depois de publicar, troque a linha acima por um link e atualize `URL_REPO` em
-> `relatorios/gerar_documentacao_final.py`, reemitindo o PDF.
 
 ---
 
