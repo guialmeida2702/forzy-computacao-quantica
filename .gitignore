@@ -1,0 +1,19 @@
+# caches e estado local
+__pycache__/
+*.pyc
+*.db
+.ipynb_checkpoints/
+.DS_Store
+
+# pacotes e pastas geradas pelo empacotar.py
+*.zip
+saida_entrega/
+entrega/
+
+# arrays intermediarios regenerados por sprint2/src/03_features_janelamento.py
+# (o dataset de origem, forzy_motor_sprint2.csv, esta versionado)
+sprint2/data/*.npy
+
+# recorte deste projeto publicado como repositorio proprio:
+# https://github.com/guialmeida2702/forzy-digital-twin
+publicacao_streamlit/
