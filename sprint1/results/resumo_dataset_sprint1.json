@@ -1,0 +1,121 @@
+{
+  "n_registros": 1500,
+  "periodo": [
+    "2026-03-02 06:00:00",
+    "2026-03-03 06:59:00"
+  ],
+  "frequencia": "1 leitura/minuto",
+  "regimes": {
+    "normal": 919,
+    "degradacao": 355,
+    "sobrecarga": 123,
+    "superaquecimento": 75,
+    "parada": 28
+  },
+  "cenario1": {
+    "0": 1109,
+    "1": 391
+  },
+  "cenario2": {
+    "normal": 1109,
+    "critico": 198,
+    "alerta": 193
+  },
+  "estatisticas": {
+    "tensao_V": {
+      "mean": 219.88,
+      "std": 1.78,
+      "min": 213.93,
+      "50%": 219.87,
+      "max": 225.29
+    },
+    "corrente_A": {
+      "mean": 19.49,
+      "std": 2.95,
+      "min": 0.35,
+      "50%": 19.15,
+      "max": 31.55
+    },
+    "temperatura_C": {
+      "mean": 65.6,
+      "std": 9.09,
+      "min": 51.74,
+      "50%": 62.7,
+      "max": 96.26
+    },
+    "rotacao_RPM": {
+      "mean": 1757.08,
+      "std": 91.12,
+      "min": 0.0,
+      "50%": 1763.5,
+      "max": 1794.7
+    },
+    "vibracao_mm_s": {
+      "mean": 2.29,
+      "std": 1.17,
+      "min": 0.03,
+      "50%": 1.88,
+      "max": 7.74
+    }
+  },
+  "medias_por_classe": {
+    "alerta": {
+      "tensao_V": 218.94,
+      "corrente_A": 21.06,
+      "temperatura_C": 73.32,
+      "rotacao_RPM": 1755.31,
+      "vibracao_mm_s": 2.96
+    },
+    "critico": {
+      "tensao_V": 218.47,
+      "corrente_A": 22.82,
+      "temperatura_C": 81.91,
+      "rotacao_RPM": 1747.33,
+      "vibracao_mm_s": 4.3
+    },
+    "normal": {
+      "tensao_V": 220.3,
+      "corrente_A": 18.62,
+      "temperatura_C": 61.34,
+      "rotacao_RPM": 1759.13,
+      "vibracao_mm_s": 1.81
+    }
+  },
+  "correlacao": {
+    "tensao_V": {
+      "tensao_V": 1.0,
+      "corrente_A": -0.417,
+      "temperatura_C": -0.333,
+      "rotacao_RPM": -0.017,
+      "vibracao_mm_s": -0.352
+    },
+    "corrente_A": {
+      "tensao_V": -0.417,
+      "corrente_A": 1.0,
+      "temperatura_C": 0.629,
+      "rotacao_RPM": 0.267,
+      "vibracao_mm_s": 0.234
+    },
+    "temperatura_C": {
+      "tensao_V": -0.333,
+      "corrente_A": 0.629,
+      "temperatura_C": 1.0,
+      "rotacao_RPM": 0.005,
+      "vibracao_mm_s": 0.505
+    },
+    "rotacao_RPM": {
+      "tensao_V": -0.017,
+      "corrente_A": 0.267,
+      "temperatura_C": 0.005,
+      "rotacao_RPM": 1.0,
+      "vibracao_mm_s": 0.031
+    },
+    "vibracao_mm_s": {
+      "tensao_V": -0.352,
+      "corrente_A": 0.234,
+      "temperatura_C": 0.505,
+      "rotacao_RPM": 0.031,
+      "vibracao_mm_s": 1.0
+    }
+  }
+}

@@ -1,0 +1,28 @@
+QSVC [0, pi/4]       reps=1 linear AUC=0.9963 F1=0.9286
+QSVC [0, pi/4]       reps=1 full   AUC=0.9960 F1=0.9447
+QSVC [0, pi/4]       reps=2 linear AUC=0.9923 F1=0.9310
+QSVC [0, pi/4]       reps=2 full   AUC=0.9917 F1=0.9205
+QSVC [0, pi/2]       reps=1 linear AUC=0.9852 F1=0.8493
+QSVC [0, pi/2]       reps=1 full   AUC=0.9974 F1=0.9422
+QSVC [0, pi/2]       reps=2 linear AUC=0.9794 F1=0.8522
+QSVC [0, pi/2]       reps=2 full   AUC=0.9553 F1=0.7536
+QSVC [0, pi]         reps=1 linear AUC=0.9310 F1=0.7810
+QSVC [0, pi]         reps=1 full   AUC=0.9572 F1=0.8111
+QSVC [0, pi]         reps=2 linear AUC=0.9030 F1=0.6455
+QSVC [0, pi]         reps=2 full   AUC=0.8820 F1=0.5116
+QSVC [-pi/2, pi/2]   reps=1 linear AUC=0.7236 F1=0.2953
+QSVC [-pi/2, pi/2]   reps=1 full   AUC=0.8937 F1=0.6250
+QSVC [-pi/2, pi/2]   reps=2 linear AUC=0.6980 F1=0.1857
+QSVC [-pi/2, pi/2]   reps=2 full   AUC=0.6726 F1=0.1045
+QSVC [-pi, pi]       reps=1 linear AUC=0.5243 F1=0.0889
+QSVC [-pi, pi]       reps=1 full   AUC=0.5472 F1=0.1399
+QSVC [-pi, pi]       reps=2 linear AUC=0.5584 F1=0.0645
+QSVC [-pi, pi]       reps=2 full   AUC=0.4268 F1=0.0317
+VQC  [0, pi/4]       acc=0.7711 F1m=0.4034 (122.8s)
+VQC  [0, pi/2]       acc=0.7844 F1m=0.5284 (122.5s)
+VQC  [0, pi]         acc=0.8556 F1m=0.6606 (124.6s)
+VQC  [-pi/2, pi/2]   acc=0.5578 F1m=0.4121 (124.8s)
+VQC  [-pi, pi]       acc=0.6022 F1m=0.4237 (125.6s)
+
+Melhor QSVC: {'escala': '[0, pi/2]', 'reps': 1, 'entanglement': 'full', 'AUC': 0.9974076640743308, 'F1': 0.9422222222222222, 'acuracia': 0.9711111111111111, 'tempo_s': 3.98}
+Melhor VQC : {'escala': '[0, pi]', 'acuracia': 0.8555555555555555, 'F1_macro': 0.6605556907541377, 'tempo_s': 124.6}

@@ -1,0 +1,18 @@
+Configuração herdada do experimento principal: escala=[0, pi/2] reps=1 entanglement=full
+treino=(200, 4)  teste completo=(450, 4)  subconjunto para o backend qasm=(200, 4)
+
+(a) AerSimulator(method='statevector') — kernel exato
+    650 estados simulados em 0.76 s
+    diferença máxima Aer x primitiva: 2.00e-15  |  correlação: 1.00000000
+
+(b) AerSimulator() com 4096 shots — compute-uncompute
+    59,900 circuitos executados em 552.6 s (108 circuitos/s)
+    erro médio |K_qasm - K_exato| = 0.00376 (previsto por sqrt(p(1-p)/shots): 0.00471)  |  correlação: 0.999578
+
+Desempenho do QSVC por backend (Cenário 1):
+    primitiva de vetor de estado (referência)      acc=0.9711 F1=0.9422 AUC=0.9974
+    Aer statevector_simulator                      acc=0.9711 F1=0.9422 AUC=0.9974
+    Aer qasm_simulator (4096 shots)                acc=0.9850 F1=0.9703 AUC=0.9997
+    referência no subconjunto de 200 amostras      acc=0.9850 F1=0.9703 AUC=0.9997
+
+OK -> results/validacao_aer.json e figures/s1_validacao_aer.png

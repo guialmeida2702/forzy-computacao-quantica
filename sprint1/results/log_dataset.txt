@@ -1,0 +1,24 @@
+/home/claude/forzy/sprint1/src/00_visualizar_dataset.py:43: MatplotlibDeprecationWarning: The 'labels' parameter of boxplot() has been renamed 'tick_labels' since Matplotlib 3.9; support for the old name will be dropped in 3.11.
+  bp = ax.boxplot(dados, labels=ordem, patch_artist=True, widths=0.6, showfliers=False)
+/home/claude/forzy/sprint1/src/00_visualizar_dataset.py:43: MatplotlibDeprecationWarning: The 'labels' parameter of boxplot() has been renamed 'tick_labels' since Matplotlib 3.9; support for the old name will be dropped in 3.11.
+  bp = ax.boxplot(dados, labels=ordem, patch_artist=True, widths=0.6, showfliers=False)
+/home/claude/forzy/sprint1/src/00_visualizar_dataset.py:43: MatplotlibDeprecationWarning: The 'labels' parameter of boxplot() has been renamed 'tick_labels' since Matplotlib 3.9; support for the old name will be dropped in 3.11.
+  bp = ax.boxplot(dados, labels=ordem, patch_artist=True, widths=0.6, showfliers=False)
+/home/claude/forzy/sprint1/src/00_visualizar_dataset.py:43: MatplotlibDeprecationWarning: The 'labels' parameter of boxplot() has been renamed 'tick_labels' since Matplotlib 3.9; support for the old name will be dropped in 3.11.
+  bp = ax.boxplot(dados, labels=ordem, patch_artist=True, widths=0.6, showfliers=False)
+/home/claude/forzy/sprint1/src/00_visualizar_dataset.py:43: MatplotlibDeprecationWarning: The 'labels' parameter of boxplot() has been renamed 'tick_labels' since Matplotlib 3.9; support for the old name will be dropped in 3.11.
+  bp = ax.boxplot(dados, labels=ordem, patch_artist=True, widths=0.6, showfliers=False)
+                  mean    std     min      50%      max
+tensao_V        219.88   1.78  213.93   219.87   225.29
+corrente_A       19.49   2.95    0.35    19.15    31.55
+temperatura_C    65.60   9.09   51.74    62.70    96.26
+rotacao_RPM    1757.08  91.12    0.00  1763.50  1794.70
+vibracao_mm_s     2.29   1.17    0.03     1.88     7.74
+
+                   tensao_V  corrente_A  temperatura_C  rotacao_RPM  vibracao_mm_s
+classe_manutencao                                                                 
+alerta               218.94       21.06          73.32      1755.31           2.96
+critico              218.47       22.82          81.91      1747.33           4.30
+normal               220.30       18.62          61.34      1759.13           1.81
+
+figuras + resumo gerados

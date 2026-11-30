@@ -1,0 +1,231 @@
+{
+  "qsvc": [
+    {
+      "escala": "[0, pi/4]",
+      "reps": 1,
+      "entanglement": "linear",
+      "AUC": 0.9962526629193296,
+      "F1": 0.9285714285714286,
+      "acuracia": 0.9644444444444444,
+      "tempo_s": 3.52
+    },
+    {
+      "escala": "[0, pi/4]",
+      "reps": 1,
+      "entanglement": "full",
+      "AUC": 0.9960473293806626,
+      "F1": 0.9446808510638298,
+      "acuracia": 0.9711111111111111,
+      "tempo_s": 3.96
+    },
+    {
+      "escala": "[0, pi/4]",
+      "reps": 2,
+      "entanglement": "linear",
+      "AUC": 0.9922999922999923,
+      "F1": 0.9310344827586207,
+      "acuracia": 0.9644444444444444,
+      "tempo_s": 4.62
+    },
+    {
+      "escala": "[0, pi/4]",
+      "reps": 2,
+      "entanglement": "full",
+      "AUC": 0.9917096583763251,
+      "F1": 0.9205020920502092,
+      "acuracia": 0.9577777777777777,
+      "tempo_s": 5.78
+    },
+    {
+      "escala": "[0, pi/2]",
+      "reps": 1,
+      "entanglement": "linear",
+      "AUC": 0.9852416519083185,
+      "F1": 0.8493150684931506,
+      "acuracia": 0.9266666666666666,
+      "tempo_s": 3.38
+    },
+    {
+      "escala": "[0, pi/2]",
+      "reps": 1,
+      "entanglement": "full",
+      "AUC": 0.9974076640743308,
+      "F1": 0.9422222222222222,
+      "acuracia": 0.9711111111111111,
+      "tempo_s": 3.98
+    },
+    {
+      "escala": "[0, pi/2]",
+      "reps": 2,
+      "entanglement": "linear",
+      "AUC": 0.9793896460563127,
+      "F1": 0.8521739130434782,
+      "acuracia": 0.9244444444444444,
+      "tempo_s": 4.53
+    },
+    {
+      "escala": "[0, pi/2]",
+      "reps": 2,
+      "entanglement": "full",
+      "AUC": 0.9552886219552887,
+      "F1": 0.7536231884057971,
+      "acuracia": 0.8866666666666667,
+      "tempo_s": 5.71
+    },
+    {
+      "escala": "[0, pi]",
+      "reps": 1,
+      "entanglement": "linear",
+      "AUC": 0.9310335977002644,
+      "F1": 0.780952380952381,
+      "acuracia": 0.8977777777777778,
+      "tempo_s": 3.38
+    },
+    {
+      "escala": "[0, pi]",
+      "reps": 1,
+      "entanglement": "full",
+      "AUC": 0.9572392905726239,
+      "F1": 0.8110599078341014,
+      "acuracia": 0.9088888888888889,
+      "tempo_s": 4.0
+    },
+    {
+      "escala": "[0, pi]",
+      "reps": 2,
+      "entanglement": "linear",
+      "AUC": 0.9030312363645698,
+      "F1": 0.6455026455026455,
+      "acuracia": 0.8511111111111112,
+      "tempo_s": 4.49
+    },
+    {
+      "escala": "[0, pi]",
+      "reps": 2,
+      "entanglement": "full",
+      "AUC": 0.8819845486512153,
+      "F1": 0.5116279069767442,
+      "acuracia": 0.8133333333333334,
+      "tempo_s": 5.68
+    },
+    {
+      "escala": "[-pi/2, pi/2]",
+      "reps": 1,
+      "entanglement": "linear",
+      "AUC": 0.7236467236467237,
+      "F1": 0.2953020134228188,
+      "acuracia": 0.7666666666666667,
+      "tempo_s": 3.51
+    },
+    {
+      "escala": "[-pi/2, pi/2]",
+      "reps": 1,
+      "entanglement": "full",
+      "AUC": 0.8937142270475604,
+      "F1": 0.625,
+      "acuracia": 0.84,
+      "tempo_s": 3.95
+    },
+    {
+      "escala": "[-pi/2, pi/2]",
+      "reps": 2,
+      "entanglement": "linear",
+      "AUC": 0.6979800313133647,
+      "F1": 0.18571428571428572,
+      "acuracia": 0.7466666666666667,
+      "tempo_s": 4.47
+    },
+    {
+      "escala": "[-pi/2, pi/2]",
+      "reps": 2,
+      "entanglement": "full",
+      "AUC": 0.6725700059033393,
+      "F1": 0.1044776119402985,
+      "acuracia": 0.7333333333333333,
+      "tempo_s": 5.71
+    },
+    {
+      "escala": "[-pi, pi]",
+      "reps": 1,
+      "entanglement": "linear",
+      "AUC": 0.5243191909858577,
+      "F1": 0.08888888888888889,
+      "acuracia": 0.7266666666666667,
+      "tempo_s": 3.36
+    },
+    {
+      "escala": "[-pi, pi]",
+      "reps": 1,
+      "entanglement": "full",
+      "AUC": 0.5472138805472139,
+      "F1": 0.13986013986013987,
+      "acuracia": 0.7266666666666667,
+      "tempo_s": 4.09
+    },
+    {
+      "escala": "[-pi, pi]",
+      "reps": 2,
+      "entanglement": "linear",
+      "AUC": 0.558378891712225,
+      "F1": 0.06451612903225806,
+      "acuracia": 0.7422222222222222,
+      "tempo_s": 4.71
+    },
+    {
+      "escala": "[-pi, pi]",
+      "reps": 2,
+      "entanglement": "full",
+      "AUC": 0.4267600934267601,
+      "F1": 0.031746031746031744,
+      "acuracia": 0.7288888888888889,
+      "tempo_s": 5.92
+    }
+  ],
+  "vqc": [
+    {
+      "escala": "[0, pi/4]",
+      "acuracia": 0.7711111111111111,
+      "F1_macro": 0.40340740740740744,
+      "tempo_s": 122.8
+    },
+    {
+      "escala": "[0, pi/2]",
+      "acuracia": 0.7844444444444445,
+      "F1_macro": 0.5284463684463684,
+      "tempo_s": 122.5
+    },
+    {
+      "escala": "[0, pi]",
+      "acuracia": 0.8555555555555555,
+      "F1_macro": 0.6605556907541377,
+      "tempo_s": 124.6
+    },
+    {
+      "escala": "[-pi/2, pi/2]",
+      "acuracia": 0.5577777777777778,
+      "F1_macro": 0.4121255660685823,
+      "tempo_s": 124.8
+    },
+    {
+      "escala": "[-pi, pi]",
+      "acuracia": 0.6022222222222222,
+      "F1_macro": 0.42365756076692246,
+      "tempo_s": 125.6
+    }
+  ],
+  "melhor_qsvc": {
+    "escala": "[0, pi/2]",
+    "reps": 1.0,
+    "entanglement": "full",
+    "AUC": 0.9974076640743308,
+    "F1": 0.9422222222222222,
+    "acuracia": 0.9711111111111111,
+    "tempo_s": 3.98
+  },
+  "melhor_vqc": {
+    "escala": "[0, pi]",
+    "acuracia": 0.8555555555555555,
+    "F1_macro": 0.6605556907541377,
+    "tempo_s": 124.6
+  }
+}

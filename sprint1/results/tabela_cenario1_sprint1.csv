@@ -1,0 +1,4 @@
+Cenario,Modelo,Acuracia,Precisao,Recall,F1,AUC-ROC,Treino (s),Inferencia (ms/am.)
+1 - Anomalias,SVM-RBF (classico),0.9867,0.9826,0.9658,0.9741,0.9988,0.0017,0.0023
+1 - Anomalias,QSVC ZZFeatureMap reps=1 (quantico),0.9711,0.9815,0.906,0.9422,0.9974,0.6626,3.9212
+1 - Anomalias,"QSVC PauliFeatureMap Z,ZZ,ZZZ (quantico)",0.7689,0.6857,0.2051,0.3158,0.7643,0.8649,5.4126

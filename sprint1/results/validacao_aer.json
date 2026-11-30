@@ -1,0 +1,60 @@
+{
+  "configuracao": {
+    "n_qubits": 4,
+    "reps": 1,
+    "entanglement": "full",
+    "escala": "[0, pi/2]",
+    "n_treino": 200,
+    "n_teste": 450,
+    "n_teste_qasm": 200,
+    "shots": 4096,
+    "seed": 42,
+    "versao_aer": "0.17.2"
+  },
+  "tempos_s": {
+    "aer_statevector": 0.764,
+    "primitiva_referencia": 2.354,
+    "aer_qasm": 552.6,
+    "n_circuitos_qasm": 59900
+  },
+  "equivalencia_statevector": {
+    "diferenca_maxima": 1.9984014443252818e-15,
+    "correlacao": 1.0
+  },
+  "efeito_dos_shots": {
+    "erro_medio": 0.003760432566107629,
+    "erro_maximo": 0.029277430901502255,
+    "erro_previsto_binomial": 0.004705280668486203,
+    "correlacao": 0.9995777108435312
+  },
+  "desempenho": [
+    {
+      "backend": "primitiva de vetor de estado (referência)",
+      "acuracia": 0.9711111111111111,
+      "f1": 0.9422222222222222,
+      "auc_roc": 0.9974076640743308,
+      "tempo_ajuste_svm_s": 0.003
+    },
+    {
+      "backend": "Aer statevector_simulator",
+      "acuracia": 0.9711111111111111,
+      "f1": 0.9422222222222222,
+      "auc_roc": 0.9974076640743308,
+      "tempo_ajuste_svm_s": 0.002
+    },
+    {
+      "backend": "Aer qasm_simulator (4096 shots)",
+      "acuracia": 0.985,
+      "f1": 0.9702970297029703,
+      "auc_roc": 0.9997401247401247,
+      "tempo_ajuste_svm_s": 0.001
+    },
+    {
+      "backend": "referência no subconjunto de 200 amostras",
+      "acuracia": 0.985,
+      "f1": 0.9702970297029703,
+      "auc_roc": 0.9997401247401247,
+      "tempo_ajuste_svm_s": 0.001
+    }
+  ]
+}
