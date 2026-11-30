@@ -1,0 +1,8 @@
+API no ar
+dashboard no ar
+instantes: {'normal': 4933, 'alerta': 4559, 'critico': 4425}
+historico populado
+captura: /home/claude/forzy/sprint3/figures/s3_dashboard_normal.png 644 KB
+captura: /home/claude/forzy/sprint3/figures/s3_dashboard_alerta.png 655 KB
+captura: /home/claude/forzy/sprint3/figures/s3_dashboard_critico.png 657 KB
+FIM_S3

@@ -1,0 +1,10 @@
+dataset de teste: 2553 leituras | 2500 inferencias por modo
+modelos carregados: ['cen1_classico_rf', 'cen1_hibrido_qsvc', 'cen1_quantico_puro_qsvc', 'cen2_classico_rf', 'cen2_hibrido_qsvc'] | VQC: True
+  classico  lat_media=   47.58 ms  p95=   52.63 ms  vazao= 19.40/s  F1(cen1)=0.9582  F1m(cen2)=0.8524
+  quantico  lat_media=   68.39 ms  p95=   74.85 ms  vazao= 13.76/s  F1(cen1)=0.8917  F1m(cen2)=0.8231
+  vqc       lat_media=   37.06 ms  p95=   41.70 ms  vazao= 24.46/s  F1(cen1)=0.8917  F1m(cen2)=0.6525
+
+     modo  latencia_media_ms  latencia_p95_ms  vazao_infer_por_s  ativos_suportados_por_no  f1_cen1  f1_macro_cen2
+classico             47.583           52.632             19.398                      1163    0.958          0.852
+quantico             68.388           74.852             13.764                       825    0.892          0.823
+     vqc             37.059           41.701             24.463                      1467    0.892          0.652

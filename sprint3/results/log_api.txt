@@ -1,0 +1,8 @@
+  normal_classico      HTTP     57.6 ms -> anomalia=normal   manutencao=normal   (real: normal)
+  normal_quantico      HTTP     78.4 ms -> anomalia=normal   manutencao=normal   (real: normal)
+  alerta_quantico      HTTP     78.0 ms -> anomalia=anomalia manutencao=critico  (real: alerta)
+  critico_quantico     HTTP     74.8 ms -> anomalia=anomalia manutencao=critico  (real: critico)
+  critico_vqc          HTTP     45.5 ms -> anomalia=anomalia manutencao=alerta   (real: critico)
+
+rotas publicadas: ['/', '/modelos', '/saude', '/v1/historico', '/v1/predicao', '/v1/predicao/lote', '/v1/simulacao/leituras']
+exemplos gravados em results/exemplos_api.json

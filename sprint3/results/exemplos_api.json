@@ -1,0 +1,656 @@
+{
+  "url_base": "http://127.0.0.1:8077",
+  "rotas": [
+    "/",
+    "/modelos",
+    "/saude",
+    "/v1/historico",
+    "/v1/predicao",
+    "/v1/predicao/lote",
+    "/v1/simulacao/leituras"
+  ],
+  "latencia_http_ms": {
+    "normal_classico": 57.59588500040991,
+    "normal_quantico": 78.40969799963204,
+    "alerta_quantico": 78.04515599946171,
+    "critico_quantico": 74.84064300024329,
+    "critico_vqc": 45.499240000026475,
+    "lote_3": 211.57333799965272
+  },
+  "exemplos": {
+    "GET /saude": {
+      "requisicao": "GET http://127.0.0.1:8077/saude",
+      "resposta": {
+        "status": "ok",
+        "modelos_carregados": [
+          "cen1_classico_rf",
+          "cen1_hibrido_qsvc",
+          "cen1_quantico_puro_qsvc",
+          "cen2_classico_rf",
+          "cen2_hibrido_qsvc"
+        ],
+        "vqc_disponivel": true,
+        "versao_modelos": "1.1.0"
+      }
+    },
+    "GET /modelos": {
+      "requisicao": "GET http://127.0.0.1:8077/modelos",
+      "resposta": {
+        "versao_modelos": "1.1.0",
+        "entrada_dos_pipelines": "janela bruta achatada (janela x 9 sensores); a extracao de caracteristicas e o primeiro passo do proprio Pipeline",
+        "gerado_em": "2026-08-28T23:08:03",
+        "seed": 42,
+        "n_qubits": 4,
+        "faixa_angular_qsvc": "[0, pi/2]",
+        "feature_map": "ZZFeatureMap(reps=2, entanglement=linear)",
+        "ansatz_vqc": "RealAmplitudes(reps=2)",
+        "janela_min": 15,
+        "passo_min": 1,
+        "sensores": [
+          "tensao_V",
+          "corrente_A",
+          "temperatura_C",
+          "rotacao_RPM",
+          "vibracao_mm_s",
+          "pressao_bar",
+          "eficiencia_pct",
+          "thd_tensao_pct",
+          "corrente_partida_A"
+        ],
+        "descritores": [
+          "media",
+          "desvio",
+          "rms",
+          "curtose",
+          "inclinacao",
+          "amplitude",
+          "entropia_espectral",
+          "energia_alta_freq"
+        ],
+        "n_features_classicas": 72,
+        "classes_cenario2": [
+          "alerta",
+          "critico",
+          "normal"
+        ],
+        "protocolo_avaliacao": "hold-out por ciclo de producao (treino: ciclos 1-6, teste: ciclos 7-8)",
+        "artefatos": [
+          {
+            "artefato": "cen1_hibrido_qsvc",
+            "cenario": 1,
+            "n_treino": 1500,
+            "tempo_treino_s": 44.97,
+            "tempo_inferencia_ms_amostra": 20.6892,
+            "acuracia_teste": 0.961980198019802,
+            "f1_macro_teste": 0.9338250228773229,
+            "auc_teste": 0.9910225087659768,
+            "f1_teste": 0.8906605922551253,
+            "n_vetores_suporte": 253
+          },
+          {
+            "artefato": "cen1_quantico_puro_qsvc",
+            "cenario": 1,
+            "n_treino": 1500,
+            "tempo_treino_s": 44.27,
+            "tempo_inferencia_ms_amostra": 20.5115,
+            "acuracia_teste": 0.9457425742574257,
+            "f1_macro_teste": 0.900562575654223,
+            "auc_teste": 0.9527134939486483,
+            "f1_teste": 0.8335358444714459,
+            "n_vetores_suporte": 456
+          },
+          {
+            "artefato": "cen1_classico_rf",
+            "cenario": 1,
+            "n_treino": 1500,
+            "tempo_treino_s": 2.01,
+            "tempo_inferencia_ms_amostra": 0.0399,
+            "acuracia_teste": 0.9857425742574257,
+            "f1_macro_teste": 0.9748203351970164,
+            "auc_teste": 0.9981568827055762,
+            "f1_teste": 0.9582366589327146
+          },
+          {
+            "artefato": "cen2_hibrido_qsvc",
+            "cenario": 2,
+            "n_treino": 1500,
+            "tempo_treino_s": 98.23,
+            "tempo_inferencia_ms_amostra": 29.5522,
+            "acuracia_teste": 0.9354455445544555,
+            "f1_macro_teste": 0.8249370526874965,
+            "auc_ovr_teste": 0.9817569967148599,
+            "n_vetores_suporte": 988
+          },
+          {
+            "artefato": "cen2_classico_rf",
+            "cenario": 2,
+            "n_treino": 1500,
+            "tempo_treino_s": 3.52,
+            "tempo_inferencia_ms_amostra": 0.0364,
+            "acuracia_teste": 0.9611881188118812,
+            "f1_macro_teste": 0.8524589620794555,
+            "auc_ovr_teste": 0.994009289545099
+          },
+          {
+            "artefato": "cen2_vqc",
+            "cenario": 2,
+            "n_treino": 1182,
+            "n_treino_original": 500,
+            "maxiter": 300,
+            "n_parametros": 12,
+            "tempo_treino_s": 1111.6,
+            "tempo_inferencia_ms_amostra": 6.2418,
+            "acuracia_teste": 0.8744554455445545,
+            "f1_macro_teste": 0.6549385304915667,
+            "perda_inicial": 1.4549042585039895,
+            "perda_final": 0.9804223382442697
+          }
+        ]
+      }
+    },
+    "POST /v1/predicao (normal_classico)": {
+      "requisicao": {
+        "metodo": "POST",
+        "url": "/v1/predicao",
+        "corpo_resumido": {
+          "motor_id": "MOTOR-220V-01",
+          "modo": "classico",
+          "n_leituras": 15,
+          "ultima_leitura": {
+            "tensao_V": 221.09,
+            "corrente_A": 18.113,
+            "temperatura_C": 60.47,
+            "rotacao_RPM": 1771.4,
+            "vibracao_mm_s": 1.835,
+            "pressao_bar": 6.165,
+            "eficiencia_pct": 89.97,
+            "thd_tensao_pct": 1.93,
+            "corrente_partida_A": 146.0
+          }
+        }
+      },
+      "resposta": {
+        "id_inferencia": "d25b4693-dd99-4409-b3af-f887ea7b00e0",
+        "momento": "2026-08-28T23:23:18",
+        "motor_id": "MOTOR-220V-01",
+        "modo_solicitado": "classico",
+        "deteccao_anomalia": {
+          "classe": "normal",
+          "codigo": 0,
+          "probabilidade_anomalia": 0.0,
+          "confianca": 1.0,
+          "modelo": "Random Forest (clássico)"
+        },
+        "predicao_manutencao": {
+          "classe": "normal",
+          "probabilidades": {
+            "alerta": 0.0,
+            "critico": 0.0,
+            "normal": 1.0
+          },
+          "confianca": 1.0,
+          "risco_falha_pct": 0.0,
+          "modelo": "Random Forest (clássico)"
+        },
+        "recomendacao": "Operação dentro dos parâmetros esperados. Manter o plano de manutenção vigente.",
+        "latencia_ms": {
+          "total": 51.33,
+          "extracao_features": 1.784,
+          "cenario1": 24.88,
+          "cenario2": 24.61
+        },
+        "versao_modelos": "1.1.0",
+        "leitura_mais_recente": {
+          "tensao_V": 221.09,
+          "corrente_A": 18.113,
+          "temperatura_C": 60.47,
+          "rotacao_RPM": 1771.4,
+          "vibracao_mm_s": 1.835,
+          "pressao_bar": 6.165,
+          "eficiencia_pct": 89.97,
+          "thd_tensao_pct": 1.93,
+          "corrente_partida_A": 146.0
+        },
+        "n_leituras_recebidas": 15,
+        "aviso": null
+      },
+      "latencia_http_ms": 57.6,
+      "verdade_de_referencia": {
+        "regime": "normal",
+        "label_anomalia": 0,
+        "classe_manutencao": "normal"
+      }
+    },
+    "POST /v1/predicao (normal_quantico)": {
+      "requisicao": {
+        "metodo": "POST",
+        "url": "/v1/predicao",
+        "corpo_resumido": {
+          "motor_id": "MOTOR-220V-01",
+          "modo": "quantico",
+          "n_leituras": 15,
+          "ultima_leitura": {
+            "tensao_V": 221.09,
+            "corrente_A": 18.113,
+            "temperatura_C": 60.47,
+            "rotacao_RPM": 1771.4,
+            "vibracao_mm_s": 1.835,
+            "pressao_bar": 6.165,
+            "eficiencia_pct": 89.97,
+            "thd_tensao_pct": 1.93,
+            "corrente_partida_A": 146.0
+          }
+        }
+      },
+      "resposta": {
+        "id_inferencia": "c89d1b84-f41a-4aab-aab7-b739505f689d",
+        "momento": "2026-08-28T23:23:18",
+        "motor_id": "MOTOR-220V-01",
+        "modo_solicitado": "quantico",
+        "deteccao_anomalia": {
+          "classe": "normal",
+          "codigo": 0,
+          "probabilidade_anomalia": 0.0096,
+          "confianca": 0.9904,
+          "modelo": "QSVC híbrido (quântico · simulador Qiskit)"
+        },
+        "predicao_manutencao": {
+          "classe": "normal",
+          "probabilidades": {
+            "alerta": 0.0105,
+            "critico": 0.0,
+            "normal": 0.9895
+          },
+          "confianca": 0.9895,
+          "risco_falha_pct": 0.53,
+          "modelo": "QSVC híbrido (quântico · simulador Qiskit)"
+        },
+        "recomendacao": "Operação dentro dos parâmetros esperados. Manter o plano de manutenção vigente.",
+        "latencia_ms": {
+          "total": 72.4,
+          "extracao_features": 1.55,
+          "cenario1": 28.99,
+          "cenario2": 41.75
+        },
+        "versao_modelos": "1.1.0",
+        "leitura_mais_recente": {
+          "tensao_V": 221.09,
+          "corrente_A": 18.113,
+          "temperatura_C": 60.47,
+          "rotacao_RPM": 1771.4,
+          "vibracao_mm_s": 1.835,
+          "pressao_bar": 6.165,
+          "eficiencia_pct": 89.97,
+          "thd_tensao_pct": 1.93,
+          "corrente_partida_A": 146.0
+        },
+        "n_leituras_recebidas": 15,
+        "aviso": null
+      },
+      "latencia_http_ms": 78.41,
+      "verdade_de_referencia": {
+        "regime": "normal",
+        "label_anomalia": 0,
+        "classe_manutencao": "normal"
+      }
+    },
+    "POST /v1/predicao (alerta_quantico)": {
+      "requisicao": {
+        "metodo": "POST",
+        "url": "/v1/predicao",
+        "corpo_resumido": {
+          "motor_id": "MOTOR-220V-01",
+          "modo": "quantico",
+          "n_leituras": 15,
+          "ultima_leitura": {
+            "tensao_V": 218.04,
+            "corrente_A": 26.078,
+            "temperatura_C": 80.26,
+            "rotacao_RPM": 1754.2,
+            "vibracao_mm_s": 2.304,
+            "pressao_bar": 6.171,
+            "eficiencia_pct": 89.49,
+            "thd_tensao_pct": 2.471,
+            "corrente_partida_A": 146.0
+          }
+        }
+      },
+      "resposta": {
+        "id_inferencia": "009a0e8f-970a-47ad-8db8-40a3ea9ee52f",
+        "momento": "2026-08-28T23:23:18",
+        "motor_id": "MOTOR-220V-01",
+        "modo_solicitado": "quantico",
+        "deteccao_anomalia": {
+          "classe": "anomalia",
+          "codigo": 1,
+          "probabilidade_anomalia": 1.0,
+          "confianca": 1.0,
+          "modelo": "QSVC híbrido (quântico · simulador Qiskit)"
+        },
+        "predicao_manutencao": {
+          "classe": "critico",
+          "probabilidades": {
+            "alerta": 0.234,
+            "critico": 0.764,
+            "normal": 0.002
+          },
+          "confianca": 0.764,
+          "risco_falha_pct": 88.1,
+          "modelo": "QSVC híbrido (quântico · simulador Qiskit)"
+        },
+        "recomendacao": "Parar o ativo na próxima janela de produção e executar manutenção corretiva programada. Acionar ordem de serviço prioritária.",
+        "latencia_ms": {
+          "total": 72.21,
+          "extracao_features": 1.525,
+          "cenario1": 32.01,
+          "cenario2": 38.58
+        },
+        "versao_modelos": "1.1.0",
+        "leitura_mais_recente": {
+          "tensao_V": 218.04,
+          "corrente_A": 26.078,
+          "temperatura_C": 80.26,
+          "rotacao_RPM": 1754.2,
+          "vibracao_mm_s": 2.304,
+          "pressao_bar": 6.171,
+          "eficiencia_pct": 89.49,
+          "thd_tensao_pct": 2.471,
+          "corrente_partida_A": 146.0
+        },
+        "n_leituras_recebidas": 15,
+        "aviso": null
+      },
+      "latencia_http_ms": 78.05,
+      "verdade_de_referencia": {
+        "regime": "sobrecarga",
+        "label_anomalia": 1,
+        "classe_manutencao": "alerta"
+      }
+    },
+    "POST /v1/predicao (critico_quantico)": {
+      "requisicao": {
+        "metodo": "POST",
+        "url": "/v1/predicao",
+        "corpo_resumido": {
+          "motor_id": "MOTOR-220V-01",
+          "modo": "quantico",
+          "n_leituras": 15,
+          "ultima_leitura": {
+            "tensao_V": 219.56,
+            "corrente_A": 19.117,
+            "temperatura_C": 65.68,
+            "rotacao_RPM": 1761.5,
+            "vibracao_mm_s": 2.205,
+            "pressao_bar": 5.891,
+            "eficiencia_pct": 90.35,
+            "thd_tensao_pct": 2.489,
+            "corrente_partida_A": 148.6
+          }
+        }
+      },
+      "resposta": {
+        "id_inferencia": "4755d6f5-93fb-43ed-be7e-620fd9e2a114",
+        "momento": "2026-08-28T23:23:18",
+        "motor_id": "MOTOR-220V-01",
+        "modo_solicitado": "quantico",
+        "deteccao_anomalia": {
+          "classe": "anomalia",
+          "codigo": 1,
+          "probabilidade_anomalia": 1.0,
+          "confianca": 1.0,
+          "modelo": "QSVC híbrido (quântico · simulador Qiskit)"
+        },
+        "predicao_manutencao": {
+          "classe": "critico",
+          "probabilidades": {
+            "alerta": 0.0,
+            "critico": 1.0,
+            "normal": 0.0
+          },
+          "confianca": 1.0,
+          "risco_falha_pct": 100.0,
+          "modelo": "QSVC híbrido (quântico · simulador Qiskit)"
+        },
+        "recomendacao": "Parar o ativo na próxima janela de produção e executar manutenção corretiva programada. Acionar ordem de serviço prioritária.",
+        "latencia_ms": {
+          "total": 68.96,
+          "extracao_features": 1.566,
+          "cenario1": 29.23,
+          "cenario2": 38.09
+        },
+        "versao_modelos": "1.1.0",
+        "leitura_mais_recente": {
+          "tensao_V": 219.56,
+          "corrente_A": 19.117,
+          "temperatura_C": 65.68,
+          "rotacao_RPM": 1761.5,
+          "vibracao_mm_s": 2.205,
+          "pressao_bar": 5.891,
+          "eficiencia_pct": 90.35,
+          "thd_tensao_pct": 2.489,
+          "corrente_partida_A": 148.6
+        },
+        "n_leituras_recebidas": 15,
+        "aviso": null
+      },
+      "latencia_http_ms": 74.84,
+      "verdade_de_referencia": {
+        "regime": "multivariada",
+        "label_anomalia": 1,
+        "classe_manutencao": "critico"
+      }
+    },
+    "POST /v1/predicao (critico_vqc)": {
+      "requisicao": {
+        "metodo": "POST",
+        "url": "/v1/predicao",
+        "corpo_resumido": {
+          "motor_id": "MOTOR-220V-01",
+          "modo": "vqc",
+          "n_leituras": 15,
+          "ultima_leitura": {
+            "tensao_V": 219.56,
+            "corrente_A": 19.117,
+            "temperatura_C": 65.68,
+            "rotacao_RPM": 1761.5,
+            "vibracao_mm_s": 2.205,
+            "pressao_bar": 5.891,
+            "eficiencia_pct": 90.35,
+            "thd_tensao_pct": 2.489,
+            "corrente_partida_A": 148.6
+          }
+        }
+      },
+      "resposta": {
+        "id_inferencia": "cd4b5552-85c8-4c13-8bd8-949c8707ab18",
+        "momento": "2026-08-28T23:23:18",
+        "motor_id": "MOTOR-220V-01",
+        "modo_solicitado": "vqc",
+        "deteccao_anomalia": {
+          "classe": "anomalia",
+          "codigo": 1,
+          "probabilidade_anomalia": 1.0,
+          "confianca": 1.0,
+          "modelo": "QSVC híbrido (quântico · simulador Qiskit)"
+        },
+        "predicao_manutencao": {
+          "classe": "alerta",
+          "probabilidades": {
+            "alerta": 0.3789,
+            "critico": 0.2939,
+            "normal": 0.3271
+          },
+          "confianca": 0.3789,
+          "risco_falha_pct": 48.34,
+          "modelo": "VQC RealAmplitudes (quântico variacional · simulador Qiskit)"
+        },
+        "recomendacao": "Manter o ativo em operação sob monitoramento reforçado e agendar inspeção preditiva em até 24 h. Verificar temperatura, vibração e balanceamento de carga.",
+        "latencia_ms": {
+          "total": 39.53,
+          "extracao_features": 1.459,
+          "cenario1": 24.31,
+          "cenario2": 13.7
+        },
+        "versao_modelos": "1.1.0",
+        "leitura_mais_recente": {
+          "tensao_V": 219.56,
+          "corrente_A": 19.117,
+          "temperatura_C": 65.68,
+          "rotacao_RPM": 1761.5,
+          "vibracao_mm_s": 2.205,
+          "pressao_bar": 5.891,
+          "eficiencia_pct": 90.35,
+          "thd_tensao_pct": 2.489,
+          "corrente_partida_A": 148.6
+        },
+        "n_leituras_recebidas": 15,
+        "aviso": null
+      },
+      "latencia_http_ms": 45.5,
+      "verdade_de_referencia": {
+        "regime": "multivariada",
+        "label_anomalia": 1,
+        "classe_manutencao": "critico"
+      }
+    },
+    "POST /v1/predicao/lote": {
+      "requisicao": {
+        "metodo": "POST",
+        "url": "/v1/predicao/lote",
+        "n_janelas": 3,
+        "modo": "quantico"
+      },
+      "resposta_resumida": {
+        "n": 3,
+        "classes": [
+          "normal",
+          "critico",
+          "critico"
+        ]
+      },
+      "latencia_http_ms": 211.57
+    },
+    "GET /v1/historico": {
+      "requisicao": "GET /v1/historico?motor_id=MOTOR-220V-01&limite=5",
+      "resposta": {
+        "registros": [
+          {
+            "id": "28e830d5-112f-4655-abb5-18e92b5ad8a7",
+            "momento": "2026-08-28T23:23:19",
+            "motor_id": "MOTOR-220V-01",
+            "modo_solicitado": "quantico",
+            "modelo_cen1": "QSVC híbrido (quântico · simulador Qiskit)",
+            "modelo_cen2": "QSVC híbrido (quântico · simulador Qiskit)",
+            "anomalia": 1,
+            "confianca_anomalia": 0.9999999999978777,
+            "classe_manutencao": "critico",
+            "confianca_manutencao": 0.9999998300319545,
+            "risco_falha_pct": 99.99998300320172,
+            "latencia_ms": 62.73784400036675,
+            "versao_modelos": "1.1.0",
+            "hash_entrada": "03fb441401dea4d0",
+            "n_leituras": 15,
+            "sensores_json": "{\"tensao_V\": 219.56, \"corrente_A\": 19.117, \"temperatura_C\": 65.68, \"rotacao_RPM\": 1761.5, \"vibracao_mm_s\": 2.205, \"pressao_bar\": 5.891, \"eficiencia_pct\": 90.35, \"thd_tensao_pct\": 2.489, \"corrente_partida_A\": 148.6}"
+          },
+          {
+            "id": "e46f7a36-92e0-4c90-80c4-fec7fc801a8d",
+            "momento": "2026-08-28T23:23:18",
+            "motor_id": "MOTOR-220V-01",
+            "modo_solicitado": "quantico",
+            "modelo_cen1": "QSVC híbrido (quântico · simulador Qiskit)",
+            "modelo_cen2": "QSVC híbrido (quântico · simulador Qiskit)",
+            "anomalia": 1,
+            "confianca_anomalia": 0.9999855484885365,
+            "classe_manutencao": "critico",
+            "confianca_manutencao": 0.764031569035797,
+            "risco_falha_pct": 88.10255917867038,
+            "latencia_ms": 67.91282500034868,
+            "versao_modelos": "1.1.0",
+            "hash_entrada": "723329c2bb2df21b",
+            "n_leituras": 15,
+            "sensores_json": "{\"tensao_V\": 218.04, \"corrente_A\": 26.078, \"temperatura_C\": 80.26, \"rotacao_RPM\": 1754.2, \"vibracao_mm_s\": 2.304, \"pressao_bar\": 6.171, \"eficiencia_pct\": 89.49, \"thd_tensao_pct\": 2.471, \"corrente_partida_A\": 146.0}"
+          },
+          {
+            "id": "ec4c7027-fdaa-40a4-8d6a-a0b5c17af8dc",
+            "momento": "2026-08-28T23:23:18",
+            "motor_id": "MOTOR-220V-01",
+            "modo_solicitado": "quantico",
+            "modelo_cen1": "QSVC híbrido (quântico · simulador Qiskit)",
+            "modelo_cen2": "QSVC híbrido (quântico · simulador Qiskit)",
+            "anomalia": 0,
+            "confianca_anomalia": 0.9903810940082013,
+            "classe_manutencao": "normal",
+            "confianca_manutencao": 0.9894789072311259,
+            "risco_falha_pct": 0.5270123545441965,
+            "latencia_ms": 69.34426099996926,
+            "versao_modelos": "1.1.0",
+            "hash_entrada": "c012dd595ad347b0",
+            "n_leituras": 15,
+            "sensores_json": "{\"tensao_V\": 221.09, \"corrente_A\": 18.113, \"temperatura_C\": 60.47, \"rotacao_RPM\": 1771.4, \"vibracao_mm_s\": 1.835, \"pressao_bar\": 6.165, \"eficiencia_pct\": 89.97, \"thd_tensao_pct\": 1.93, \"corrente_partida_A\": 146.0}"
+          },
+          {
+            "id": "cd4b5552-85c8-4c13-8bd8-949c8707ab18",
+            "momento": "2026-08-28T23:23:18",
+            "motor_id": "MOTOR-220V-01",
+            "modo_solicitado": "vqc",
+            "modelo_cen1": "QSVC híbrido (quântico · simulador Qiskit)",
+            "modelo_cen2": "VQC RealAmplitudes (quântico variacional · simulador Qiskit)",
+            "anomalia": 1,
+            "confianca_anomalia": 0.9999999999978777,
+            "classe_manutencao": "alerta",
+            "confianca_manutencao": 0.37890625,
+            "risco_falha_pct": 48.33984375,
+            "latencia_ms": 39.52577300060511,
+            "versao_modelos": "1.1.0",
+            "hash_entrada": "03fb441401dea4d0",
+            "n_leituras": 15,
+            "sensores_json": "{\"tensao_V\": 219.56, \"corrente_A\": 19.117, \"temperatura_C\": 65.68, \"rotacao_RPM\": 1761.5, \"vibracao_mm_s\": 2.205, \"pressao_bar\": 5.891, \"eficiencia_pct\": 90.35, \"thd_tensao_pct\": 2.489, \"corrente_partida_A\": 148.6}"
+          },
+          {
+            "id": "4755d6f5-93fb-43ed-be7e-620fd9e2a114",
+            "momento": "2026-08-28T23:23:18",
+            "motor_id": "MOTOR-220V-01",
+            "modo_solicitado": "quantico",
+            "modelo_cen1": "QSVC híbrido (quântico · simulador Qiskit)",
+            "modelo_cen2": "QSVC híbrido (quântico · simulador Qiskit)",
+            "anomalia": 1,
+            "confianca_anomalia": 0.9999999999978777,
+            "classe_manutencao": "critico",
+            "confianca_manutencao": 0.9999998300319545,
+            "risco_falha_pct": 99.99998300320172,
+            "latencia_ms": 68.95754000015586,
+            "versao_modelos": "1.1.0",
+            "hash_entrada": "03fb441401dea4d0",
+            "n_leituras": 15,
+            "sensores_json": "{\"tensao_V\": 219.56, \"corrente_A\": 19.117, \"temperatura_C\": 65.68, \"rotacao_RPM\": 1761.5, \"vibracao_mm_s\": 2.205, \"pressao_bar\": 5.891, \"eficiencia_pct\": 90.35, \"thd_tensao_pct\": 2.489, \"corrente_partida_A\": 148.6}"
+          }
+        ]
+      }
+    },
+    "POST /v1/predicao (erro de validacao)": {
+      "requisicao": {
+        "leituras": [],
+        "observacao": "lista vazia viola min_length=1"
+      },
+      "codigo_http": 422,
+      "resposta": {
+        "detail": [
+          {
+            "type": "too_short",
+            "loc": [
+              "body",
+              "leituras"
+            ],
+            "msg": "List should have at least 1 item after validation, not 0",
+            "input": [],
+            "ctx": {
+              "field_type": "List",
+              "min_length": 1,
+              "actual_length": 0
+            }
+          }
+        ]
+      }
+    }
+  }
+}

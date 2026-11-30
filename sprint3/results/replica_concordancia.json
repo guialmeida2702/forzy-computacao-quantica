@@ -1,0 +1,25 @@
+{
+ "n_instantes": 120,
+ "n_respostas": 360,
+ "gerado_em": "2026-09-01T01:48:26",
+ "concordancia": [
+  {
+   "modo": "quantico",
+   "anomalia_pct": 96.66666666666667,
+   "urgencia_pct": 94.16666666666667,
+   "latencia_media_ms": 71.64725
+  },
+  {
+   "modo": "classico",
+   "anomalia_pct": 98.33333333333333,
+   "urgencia_pct": 96.66666666666667,
+   "latencia_media_ms": 50.59149999999999
+  },
+  {
+   "modo": "vqc",
+   "anomalia_pct": 96.66666666666667,
+   "urgencia_pct": 85.83333333333333,
+   "latencia_media_ms": 39.176666666666655
+  }
+ ]
+}

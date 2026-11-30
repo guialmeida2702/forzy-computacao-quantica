@@ -1,0 +1,146 @@
+[
+  {
+    "modo": "classico",
+    "n_inferencias": 2500,
+    "latencia_media_ms": 47.583256,
+    "latencia_p50_ms": 46.76,
+    "latencia_p95_ms": 52.63199999999999,
+    "latencia_p99_ms": 56.0,
+    "latencia_max_ms": 171.16,
+    "extracao_features_ms": 1.4396103999999998,
+    "cenario1_ms": 22.982896,
+    "cenario2_ms": 23.103104,
+    "vazao_infer_por_s": 19.39774545592518,
+    "acuracia_cen1": 0.9856,
+    "f1_cen1": 0.9582366589327146,
+    "acuracia_cen2": 0.9608,
+    "f1_macro_cen2": 0.8524341007292929,
+    "f1_macro_cen1": 0.974768401965149,
+    "matriz_cen1": [
+      [
+        2051,
+        29
+      ],
+      [
+        7,
+        413
+      ]
+    ],
+    "matriz_cen2": [
+      [
+        2062,
+        17,
+        1
+      ],
+      [
+        6,
+        114,
+        61
+      ],
+      [
+        2,
+        11,
+        226
+      ]
+    ],
+    "modelo_cen1": "Random Forest (clássico)",
+    "modelo_cen2": "Random Forest (clássico)",
+    "ativos_suportados_por_no": 1163
+  },
+  {
+    "modo": "quantico",
+    "n_inferencias": 2500,
+    "latencia_media_ms": 68.3883,
+    "latencia_p50_ms": 67.25,
+    "latencia_p95_ms": 74.85249999999998,
+    "latencia_p99_ms": 85.84049999999999,
+    "latencia_max_ms": 204.35,
+    "extracao_features_ms": 1.4868792,
+    "cenario1_ms": 27.980831999999996,
+    "cenario2_ms": 38.857188,
+    "vazao_infer_por_s": 13.764100630454655,
+    "acuracia_cen1": 0.962,
+    "f1_cen1": 0.8916761687571265,
+    "acuracia_cen2": 0.934,
+    "f1_macro_cen2": 0.8230613704612785,
+    "f1_macro_cen1": 0.9343173470513744,
+    "matriz_cen1": [
+      [
+        2014,
+        66
+      ],
+      [
+        29,
+        391
+      ]
+    ],
+    "matriz_cen2": [
+      [
+        1991,
+        85,
+        4
+      ],
+      [
+        10,
+        145,
+        26
+      ],
+      [
+        0,
+        40,
+        199
+      ]
+    ],
+    "modelo_cen1": "QSVC híbrido (quântico · simulador Qiskit)",
+    "modelo_cen2": "QSVC híbrido (quântico · simulador Qiskit)",
+    "ativos_suportados_por_no": 825
+  },
+  {
+    "modo": "vqc",
+    "n_inferencias": 2500,
+    "latencia_media_ms": 37.059419999999996,
+    "latencia_p50_ms": 36.38,
+    "latencia_p95_ms": 41.701,
+    "latencia_p99_ms": 47.01269999999993,
+    "latencia_max_ms": 185.71,
+    "extracao_features_ms": 1.3776836,
+    "cenario1_ms": 24.8992,
+    "cenario2_ms": 10.724672,
+    "vazao_infer_por_s": 24.462561731696916,
+    "acuracia_cen1": 0.962,
+    "f1_cen1": 0.8916761687571265,
+    "acuracia_cen2": 0.8712,
+    "f1_macro_cen2": 0.6524543618516158,
+    "f1_macro_cen1": 0.9343173470513744,
+    "matriz_cen1": [
+      [
+        2014,
+        66
+      ],
+      [
+        29,
+        391
+      ]
+    ],
+    "matriz_cen2": [
+      [
+        1937,
+        122,
+        21
+      ],
+      [
+        3,
+        153,
+        25
+      ],
+      [
+        28,
+        123,
+        88
+      ]
+    ],
+    "modelo_cen1": "QSVC híbrido (quântico · simulador Qiskit)",
+    "modelo_cen2": "VQC RealAmplitudes (quântico variacional · simulador Qiskit)",
+    "ativos_suportados_por_no": 1467
+  }
+]
