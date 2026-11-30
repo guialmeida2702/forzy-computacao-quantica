@@ -1,0 +1,68 @@
+{
+  "referencia": "Entrega do Sprint 3 em 29/08/2026 (relatório gerado às 21h59). O registro abaixo cobre o que avançou dessa data até a apresentação final.",
+  "avancos": [
+    {
+      "data": "01/09/2026",
+      "titulo": "Transporte do painel desacoplado do serviço de inferência",
+      "antes": "O painel falava com a API exclusivamente por HTTP (requests.post para /v1/predicao). Sem um segundo processo servindo a API, o painel não abria.",
+      "depois": "Camada dashboard/fonte_dados.py com duas implementações de mesma assinatura: FORZY_FONTE=api (HTTP, a arquitetura de referência do Sprint 3) e FORZY_FONTE=local, em que o painel instancia o próprio MotorInferenciaHibrido.",
+      "motivo": "A plataforma de publicação escolhida executa um processo único — apenas o aplicativo Streamlit —, de modo que não há onde hospedar a API ao lado dele.",
+      "evidencia": "Os dois modos foram executados lado a lado sobre o mesmo instante da operação (minuto 2.470) e devolveram o mesmo diagnóstico: classe crítico, confiança 77,2%, P(anomalia) 90,2%, risco de falha 84,6%.",
+      "tipo": "arquitetura"
+    },
+    {
+      "data": "01/09/2026",
+      "titulo": "Publicação do painel e do repositório",
+      "antes": "O produto só existia na máquina de desenvolvimento; a avaliação dependia de executar dois processos localmente.",
+      "depois": "Repositório público em github.com/guialmeida2702/forzy-digital-twin (21 arquivos: painel, serviço de inferência, API, módulo de características, 7 artefatos .pkl, manifesto e dataset) e aplicativo no ar em forzy-digital-twin.streamlit.app, com as versões das dependências fixadas.",
+      "motivo": "Tornar o produto verificável por terceiros sem instalação, requisito prático de uma banca e de um cliente.",
+      "evidencia": "Na plataforma, o instante 970 da operação devolve crítico, confiança 99,4% e risco 99,5% — os mesmos valores registrados em laboratório (99,35% e 99,45%). A latência observada na plataforma foi de 102 ms, contra 67,8 ms em laboratório.",
+      "tipo": "entrega"
+    },
+    {
+      "data": "01/09/2026",
+      "titulo": "Réplica estática navegável das respostas reais",
+      "antes": "A evidência do painel eram três capturas de tela estáticas, em três instantes escolhidos.",
+      "depois": "Página navegável alimentada por 360 respostas gravadas do serviço real — 120 instantes da operação × 3 motores de inferência —, com leitura dos sensores, probabilidades por classe, verdade de referência instante a instante, concordância agregada e o JSON completo de cada resposta.",
+      "motivo": "Permitir que a banca percorra a operação inteira sem depender do aplicativo estar desperto, e expor a verdade de referência ao lado da predição.",
+      "evidencia": "Concordância com a verdade de referência sobre os 120 instantes: anomalia 96,7% (quântico), 98,3% (clássico) e 96,7% (VQC); urgência de manutenção 94,2%, 96,7% e 85,8%.",
+      "tipo": "evidencia"
+    },
+    {
+      "data": "01/09/2026",
+      "titulo": "Relatório do Sprint 3 ampliado",
+      "antes": "O relatório descrevia a arquitetura de dois processos como única forma de execução.",
+      "depois": "Nova seção 5.3 (Publicação), documentando o modo de processo único, as versões fixadas e o custo de partida de 20 a 40 s referente ao pré-cálculo dos statevectors dos vetores de suporte. O documento passou de 23 para 24 páginas.",
+      "motivo": "Manter o relatório fiel ao que está efetivamente no ar.",
+      "evidencia": "SPRINT3_FORZY_CQ_2TIAP_FORZY_QUANTUM.pdf, seção 5.3.",
+      "tipo": "documentacao"
+    },
+    {
+      "data": "29/11/2026",
+      "titulo": "Identificação acadêmica padronizada",
+      "antes": "As capas traziam apenas o identificador de grupo FORZY QUANTUM e a turma registrada como 2TIAP(F-Y).",
+      "depois": "Capa, rodapé e metadados dos quatro documentos passam a trazer o aluno responsável, o RM e a turma 2TIAPY.",
+      "motivo": "Alinhar a identificação à matrícula real e tornar a autoria explícita em cada página.",
+      "evidencia": "Os três relatórios anteriores foram reemitidos com a mesma capa da Documentação Final.",
+      "tipo": "documentacao"
+    },
+    {
+      "data": "29/11/2026",
+      "titulo": "Paleta das figuras corrigida para visão de cores deficiente",
+      "antes": "As figuras comparativas usavam azul, verde e carmim. O par verde/carmim separa apenas ΔE 3,9 (OKLab ×100) sob deuteranopia, abaixo do piso de 8 — um leitor com deuteranopia não distingue a série híbrida da quântica pura.",
+      "depois": "A figura consolidada do Sprint 4 adota azul, verde-azulado e carmim, com separação ΔE 11,1 no pior par sob deuteranopia, e rótulos de valor diretos sobre cada barra.",
+      "motivo": "Acessibilidade da evidência: a identidade da série não pode depender só da cor.",
+      "evidencia": "Paleta verificada com o validador de contraste e de visão de cores (banda de luminosidade, croma, separação sob deuteranopia/protanopia/tritanopia, piso de visão normal e contraste sobre fundo branco).",
+      "tipo": "documentacao"
+    },
+    {
+      "data": "29/11/2026",
+      "titulo": "Consolidação final: documentação, apresentação e repositório organizado",
+      "antes": "Três relatórios independentes, um por sprint, sem um documento que amarrasse a jornada.",
+      "depois": "Documentação Final consolidada, material de apresentação e README de navegação do repositório, com o mapa dos artefatos produzidos nas três sprints.",
+      "motivo": "Entregável do Sprint 4.",
+      "evidencia": "Este documento, o material de apresentação e o README na raiz do projeto.",
+      "tipo": "documentacao"
+    }
+  ]
+}

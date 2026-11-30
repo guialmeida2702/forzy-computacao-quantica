@@ -1,0 +1,99 @@
+{
+ "cenario1": {
+  "metrica": "F1 da classe anomalia",
+  "grupos": [
+   {
+    "sprint": "Sprint 1",
+    "protocolo": "5 sensores · 200 amostras de treino · partição aleatória",
+    "classico": {
+     "modelo": "SVM-RBF (classico)",
+     "valor": 0.9741379310344828
+    },
+    "hibrido": null,
+    "quantico": {
+     "modelo": "QSVC ZZFeatureMap reps=1 (quantico)",
+     "valor": 0.9422222222222222
+    }
+   },
+   {
+    "sprint": "Sprint 2",
+    "protocolo": "9 sensores · 1.000 amostras pareadas · hold-out por ciclo",
+    "classico": {
+     "modelo": "SVM-RBF (clássico)",
+     "valor": 0.9519343493552169
+    },
+    "hibrido": {
+     "modelo": "Híbrido: features clássicas + QSVC",
+     "valor": 0.8908296943231441
+    },
+    "quantico": {
+     "modelo": "Quântico puro: leitura instantânea + QSVC",
+     "valor": 0.8125
+    }
+   },
+   {
+    "sprint": "Sprint 3",
+    "protocolo": "serviço integrado · 2.500 inferências · hold-out por ciclo",
+    "classico": {
+     "modelo": "Random Forest (clássico)",
+     "valor": 0.9582366589327146
+    },
+    "hibrido": {
+     "modelo": "QSVC híbrido (quântico · simulador Qiskit)",
+     "valor": 0.8916761687571265
+    },
+    "quantico": null
+   }
+  ]
+ },
+ "cenario2": {
+  "metrica": "F1 macro das três classes",
+  "grupos": [
+   {
+    "sprint": "Sprint 1",
+    "protocolo": "5 sensores · 200 amostras de treino · partição aleatória",
+    "classico": {
+     "modelo": "Random Forest (classico)",
+     "valor": 0.8929185932399964
+    },
+    "hibrido": null,
+    "quantico": {
+     "modelo": "VQC RealAmplitudes reps=2 (quantico)",
+     "valor": 0.5775560764930007
+    }
+   },
+   {
+    "sprint": "Sprint 2",
+    "protocolo": "9 sensores · 1.000 amostras pareadas · hold-out por ciclo",
+    "classico": {
+     "modelo": "Random Forest (clássico)",
+     "valor": 0.8633289843052022
+    },
+    "hibrido": {
+     "modelo": "Híbrido: features clássicas + QSVC",
+     "valor": 0.8113316906453232
+    },
+    "quantico": {
+     "modelo": "Quântico puro: leitura instantânea + QSVC",
+     "valor": 0.5276350799653896
+    }
+   },
+   {
+    "sprint": "Sprint 3",
+    "protocolo": "serviço integrado · 2.500 inferências · hold-out por ciclo",
+    "classico": {
+     "modelo": "Random Forest (clássico)",
+     "valor": 0.8524341007292929
+    },
+    "hibrido": {
+     "modelo": "QSVC híbrido (quântico · simulador Qiskit)",
+     "valor": 0.8230613704612785
+    },
+    "quantico": {
+     "modelo": "VQC RealAmplitudes (quântico variacional · simulador Qiskit)",
+     "valor": 0.6524543618516158
+    }
+   }
+  ]
+ }
+}

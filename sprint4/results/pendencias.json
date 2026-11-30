@@ -1,0 +1,76 @@
+{
+  "pendencias": [
+    {
+      "item": "Execução em hardware quântico real",
+      "escopo": "O enunciado do Sprint 2 pedia comparação entre hardware real e simulador. A solução nunca executou um circuito em QPU.",
+      "justificativa": "O obstáculo medido não é a qualidade dos qubits, e sim o orçamento de execuções. Uma matriz de kernel de 1.578 amostras exige cerca de 1,24 milhão de avaliações de fidelidade; a 2.048 shots cada, são aproximadamente 2,5 bilhões de execuções de circuito só para treinar. Em fila pública compartilhada, com latência de minutos a horas por job, isso é incompatível tanto com o prazo da disciplina quanto com o orçamento de 2 s por diagnóstico do serviço.",
+      "mitigacao": "Em vez de ignorar o requisito, o Sprint 2 modelou o regime NISQ sobre o kernel — despolarização global combinada a ruído binomial de amostragem — e o Sprint 1 validou o kernel nos dois backends do Qiskit Aer (statevector e qasm com 4.096 shots).",
+      "melhoria": "Submeter a matriz de kernel de um subconjunto pequeno (200 a 500 amostras) a uma QPU real e comparar a degradação medida com a prevista pelo modelo de ruído, fechando o laço entre simulação e hardware.",
+      "peso": "alta",
+      "melhoria_curta": "Submeter a matriz de kernel de 200 a 500 amostras a uma QPU real e comparar a degradação medida com a prevista"
+    },
+    {
+      "item": "Desempenho do classificador variacional no Cenário 2",
+      "escopo": "O VQC entrega F1 macro de 0,652 no serviço integrado, contra 0,852 do Random Forest clássico.",
+      "justificativa": "A capacidade do modelo é o limite, não a implementação: são 4 qubits e 12 parâmetros treináveis no ansatz RealAmplitudes(reps=2), otimizados por COBYLA em 300 iterações, a um custo de 1.111,6 s de treino. Ampliar o ansatz multiplicaria esse custo sem garantia de ganho, e a comparação já havia sido feita em escala menor no Sprint 1 com o mesmo resultado qualitativo.",
+      "mitigacao": "O VQC permanece disponível como modo de inferência selecionável e é o mais rápido dos três (37,1 ms de latência média), mas não é o modo padrão do serviço.",
+      "melhoria": "Ansatz mais expressivo com mais qubits, otimizador baseado em gradiente (parameter-shift com Adam ou SPSA) e inicialização informada, medindo o ganho contra o custo de treino.",
+      "peso": "media",
+      "melhoria_curta": "Ansatz mais expressivo, mais qubits e otimizador baseado em gradiente"
+    },
+    {
+      "item": "Escalabilidade do kernel quântico no Cenário 2",
+      "escopo": "O estudo de escalabilidade do Cenário 2 foi interrompido acima de 2.000 amostras de treino: o ponto de 3.363 amostras não foi executado para o modelo híbrido.",
+      "justificativa": "O número de avaliações de kernel cresce com o quadrado do conjunto de treino, e o QSVC multiclasse multiplica isso pelo número de pares de classes. A 2.000 amostras o treino já levava 174,6 s; a projeção quadrática para 3.363 amostras ultrapassava o orçamento de execução reservado ao experimento.",
+      "mitigacao": "O Cenário 1, binário, foi levado até 3.363 amostras (219,0 s) e um ponto adicional de 5.321 amostras foi medido com um hold-out alternativo (561,6 s), caracterizando a curva de custo.",
+      "melhoria": "Aproximação de kernel por Nyström ou por amostragem de vetores de suporte, que troca exatidão por um custo linear no tamanho do conjunto.",
+      "peso": "media",
+      "melhoria_curta": "Aproximação de kernel por Nyström, trocando exatidão por custo linear"
+    },
+    {
+      "item": "Endurecimento da API para produção",
+      "escopo": "A API REST não tem autenticação, limitação de taxa, TLS próprio nem controle de acesso por ativo; a persistência é um arquivo SQLite local.",
+      "justificativa": "O escopo das sprints era demonstrar a integração do QML ao Digital Twin, não operar um serviço exposto. Autenticação e observabilidade não mudariam nenhuma conclusão técnica sobre a comparação clássico-quântico.",
+      "mitigacao": "O serviço já registra identificador único, hash da entrada, modelo utilizado e versão dos modelos em cada inferência — a base de rastreabilidade sobre a qual os controles de produção seriam construídos.",
+      "melhoria": "OAuth2 ou mTLS no ingresso, limitação de taxa por cliente, banco de séries temporais no lugar do SQLite e exportação de métricas para observabilidade.",
+      "peso": "alta",
+      "melhoria_curta": "OAuth2 ou mTLS, limitação de taxa e banco de séries temporais no lugar do SQLite"
+    },
+    {
+      "item": "Telemetria real do cliente",
+      "escopo": "Todos os dados são sintéticos, gerados por um modelo físico do motor. Nenhuma leitura real da FORZY foi utilizada.",
+      "justificativa": "O Challenge forneceu o contexto do cliente, não a telemetria. O dataset sintético foi construído com regimes, ruído por SNR, deriva de calibração e anomalias adversariais justamente para não produzir um problema artificialmente fácil.",
+      "mitigacao": "O protocolo de avaliação foi endurecido para compensar: hold-out por ciclo de produção em vez de partição aleatória, o que derrubou a AUC de 0,9997 para 0,9992 e expôs o vazamento temporal que uma partição aleatória esconderia.",
+      "melhoria": "Recalibrar as faixas nominais e reexecutar o benchmark sobre telemetria real, medindo quanto do desempenho sobrevive à transferência.",
+      "peso": "alta",
+      "melhoria_curta": "Recalibrar as faixas nominais e reexecutar o benchmark sobre telemetria real"
+    },
+    {
+      "item": "Operação multiativo",
+      "escopo": "O painel oferece dois identificadores de ativo, mas ambos leem a mesma série de sensores. Não há, de fato, mais de um ativo monitorado.",
+      "justificativa": "Só existe um dataset. Duplicar a série para simular um segundo ativo produziria uma evidência falsa.",
+      "mitigacao": "O serviço já recebe o identificador do ativo em cada requisição e o persiste no histórico, e a capacidade medida é expressa por núcleo (825 ativos no modo quântico, na cadência de uma leitura por minuto).",
+      "melhoria": "Gerar séries independentes por ativo, com degradações em fases distintas, e medir o comportamento da fila sob carga simultânea.",
+      "peso": "baixa",
+      "melhoria_curta": "Séries independentes por ativo, com degradações em fases distintas"
+    },
+    {
+      "item": "Persistência do histórico na publicação",
+      "escopo": "No aplicativo publicado, o banco de rastreabilidade fica em armazenamento efêmero: o histórico se perde quando o processo reinicia.",
+      "justificativa": "A plataforma de publicação gratuita não oferece volume persistente.",
+      "mitigacao": "A réplica estática publicada preserva 360 respostas gravadas, com identificador e hash, cumprindo o papel de evidência durável.",
+      "melhoria": "Banco gerenciado externo, o que torna o histórico independente do ciclo de vida do processo.",
+      "peso": "baixa",
+      "melhoria_curta": "Banco gerenciado externo, independente do ciclo de vida do processo"
+    },
+    {
+      "item": "Realimentação do técnico de campo",
+      "escopo": "O roadmap do Sprint 3 previa um ciclo de rotulagem contínua, em que o técnico confirma ou corrige o diagnóstico pelo painel. Não foi implementado.",
+      "justificativa": "Depende de operação real com usuários, que não existe no escopo acadêmico; sem usuários, o ciclo não produziria rótulo algum.",
+      "mitigacao": "O painel já exibe a verdade de referência do dataset ao lado da predição, que é o equivalente disponível de confirmação.",
+      "melhoria": "Campo de confirmação no painel gravado junto da inferência, alimentando retreinamento periódico e medição de deriva de conceito.",
+      "peso": "media",
+      "melhoria_curta": "Campo de confirmação no painel, alimentando retreinamento periódico"
+    }
+  ]
+}
