@@ -28,6 +28,7 @@ BASE_ENTREGA = os.path.join(SAIDA, NOME_ENTREGA)
 ALUNO = "Guilherme Almeida"
 RM = "563972"
 TURMA = "2TIAPY"
+REPO_PROJETO = "https://github.com/guialmeida2702/forzy-computacao-quantica"
 REPO_PUBLICADO = "https://github.com/guialmeida2702/forzy-digital-twin"
 APP_PUBLICADO = "https://forzy-digital-twin.streamlit.app"
 
@@ -56,7 +57,7 @@ INCLUIR = ["README.md", "subir_no_github.sh", "empacotar.py", "forzy_qml",
            "sprint1", "sprint2", "sprint3", "sprint4",
            "publicacao_streamlit", "relatorios"]
 IGNORAR_NOMES = {"__pycache__", ".git", ".ipynb_checkpoints"}
-IGNORAR_SUFIXOS = (".pyc", ".db", ".zip")
+IGNORAR_SUFIXOS = (".pyc", ".db", ".zip", ".npy")
 
 
 def copiar(origem, destino):
@@ -113,7 +114,8 @@ industrial. Quatro sprints, do primeiro experimento ao produto publicado.
 | | |
 |---|---|
 | **Produto no ar** | {APP_PUBLICADO} |
-| **Repositório no GitHub** | {REPO_PUBLICADO} |
+| **Repositório do projeto** | {REPO_PROJETO} |
+| **Repositório do produto** | {REPO_PUBLICADO} |
 
 ---
 
@@ -135,6 +137,10 @@ industrial. Quatro sprints, do primeiro experimento ao produto publicado.
 | `{PASTAS[3]}/` | {TITULOS[3]} | {_p(3)} |
 | `{PASTAS[4]}/` | {TITULOS[4]} | {_p(4)} + 17 slides |
 | `projeto_completo/` | O repositório organizado: código, dados, resultados, figuras e os geradores dos documentos | — |
+
+Os arquivos `.npy` do Sprint 2 (janelas e descritores intermediários) ficam fora
+do pacote porque são regenerados por `sprint2/src/03_features_janelamento.py` a
+partir do dataset de origem, que está incluído.
 
 O material de apoio de **todas** as sprints (scripts, datasets, arquivos de
 resultados e figuras) está uma única vez, dentro de `projeto_completo/`, para
@@ -188,7 +194,8 @@ json.dump({
     "aluno": ALUNO, "rm": RM, "turma": TURMA, "grupo": GRUPO,
     "gerado_em": datetime.datetime.now().isoformat(timespec="seconds"),
     "pastas": PASTAS, "paginas": paginas, "n_arquivos": n_arq,
-    "repositorio": REPO_PUBLICADO, "aplicativo": APP_PUBLICADO,
+    "repositorio": REPO_PROJETO, "repositorio_produto": REPO_PUBLICADO,
+    "aplicativo": APP_PUBLICADO,
 }, open(os.path.join(SAIDA, "inventario.json"), "w", encoding="utf-8"),
    indent=2, ensure_ascii=False)
 print(f"Inventário: {os.path.join('saida_entrega', 'inventario.json')}")
