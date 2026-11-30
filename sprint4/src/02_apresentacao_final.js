@@ -180,7 +180,7 @@ s.addText([
   { text: "RM 563972  ·  Turma 2TIAPY  ·  2026", options: { color: "A8BBD2", fontSize: 13 } },
 ], { x: M, y: 5.95, w: 6.5, h: 0.8, isTextBox: true, margin: 0 });
 s.addText(["forzy-digital-twin.streamlit.app",
-           "github.com/guialmeida2702/forzy-digital-twin"].join("\n"),
+           "github.com/guialmeida2702/forzy-computacao-quantica"].join("\n"),
   { x: W - M - 6.2, y: 5.95, w: 6.2, h: 0.8, fontSize: 12, color: "8EA3BE", align: "right",
     isTextBox: true, margin: 0 });
 s.addNotes("Apresentação da documentação final do Challenge FORZY. O produto está no ar e pode ser aberto durante a banca.");
@@ -501,7 +501,10 @@ s.addText([
   { text: "forzy-digital-twin.streamlit.app", options: { color: "FFFFFF", fontSize: 16, breakLine: true } },
   { text: " ", options: { fontSize: 8, breakLine: true } },
   { text: "Repositório do projeto", options: { bold: true, color: "8EA3BE", fontSize: 12, breakLine: true } },
-  { text: "github.com/guialmeida2702/forzy-digital-twin", options: { color: "FFFFFF", fontSize: 15 } },
+  { text: "github.com/guialmeida2702/forzy-computacao-quantica", options: { color: "FFFFFF", fontSize: 14, breakLine: true } },
+  { text: " ", options: { fontSize: 8, breakLine: true } },
+  { text: "Repositório do produto", options: { bold: true, color: "8EA3BE", fontSize: 12, breakLine: true } },
+  { text: "github.com/guialmeida2702/forzy-digital-twin", options: { color: "FFFFFF", fontSize: 14 } },
 ], { x: M, y: 4.0, w: 7.0, h: 2.0, isTextBox: true, margin: 0, valign: "top", lineSpacingMultiple: 1.1 });
 s.addText([
   { text: "Documentação final e relatórios das três sprints", options: { bold: true, color: "8EA3BE", fontSize: 12, breakLine: true } },
