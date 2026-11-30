@@ -35,7 +35,7 @@ PEND = json.load(open(os.path.join(S4, "results", "pendencias.json"), encoding="
 
 URL_APP  = "forzy-digital-twin.streamlit.app"
 URL_REPO = "github.com/guialmeida2702/forzy-digital-twin"
-URL_PROJETO = "forzy-computacao-quantica"
+URL_PROJETO = "github.com/guialmeida2702/forzy-computacao-quantica"
 
 n = lambda x, k=4: ("—" if x is None or (isinstance(x, float) and np.isnan(x))
                     else f"{x:.{k}f}".replace(".", ","))
@@ -105,8 +105,8 @@ H.append(capa(
     {"Disciplina": "Computação Quântica e IA", "Sprint": "Sprint 4 — Documentação e fechamento",
      "Cliente": "FORZY — plataforma Digital Twin", "Turma": TURMA, "Grupo": GRUPO,
      "Aluno": AUTORIA,
-     "Produto publicado": URL_APP,
-     "Repositório": URL_REPO},
+     "Repositório": URL_PROJETO,
+     "Produto publicado": URL_APP},
     "Sprint 4"))
 
 H.append(sumario([
@@ -566,10 +566,7 @@ Pessoais (LGPD).</p>
 documentação: SPRINT1_FORZY_CQ_2TIAPY_FORZY_QUANTUM.pdf, SPRINT2_FORZY_CQ_2TIAP_FORZY_QUANTUM.pdf
 e SPRINT3_FORZY_CQ_2TIAP_FORZY_QUANTUM.pdf.</p>
 <p class="ref"><b>Repositório organizado deste projeto</b> — código das quatro sprints, datasets,
-resultados, figuras e os quatro documentos. Acompanha esta entrega, na pasta
-<code>projeto_completo/</code>, e está preparado para publicação sob o nome
-<code>{URL_PROJETO}</code> (o script <code>subir_no_github.sh</code>, na raiz do projeto, faz a
-publicação e indica o que atualizar nos documentos em seguida).</p>
+resultados, figuras e os quatro documentos: https://{URL_PROJETO}</p>
 <p class="ref"><b>Repositório do produto publicado</b> — pacote de deploy, estrutura plana:
 https://{URL_REPO}</p>
 <p class="ref"><b>Aplicativo publicado:</b> https://{URL_APP}</p>""")
@@ -580,9 +577,10 @@ H.append(f"""
 <p>O repositório foi organizado para ser percorrido na ordem da narrativa. Cada sprint é
 autocontida: <code>src/</code> produz, <code>data/</code> e <code>results/</code> guardam o que foi
 produzido, <code>figures/</code> guarda o que foi visualizado.</p>
-<p>O repositório organizado acompanha esta entrega na pasta <code>projeto_completo/</code>; a
-árvore abaixo é a dessa pasta. O produto — painel, serviço de inferência, modelos e dataset — já
-está publicado em <b>https://{URL_REPO}</b> e no ar em <b>https://{URL_APP}</b>.</p>
+<p>O repositório organizado está publicado em <b>https://{URL_PROJETO}</b> e acompanha esta
+entrega na pasta <code>projeto_completo/</code>; a árvore abaixo é a dessa pasta. O produto —
+painel, serviço de inferência, modelos e dataset — tem repositório próprio em
+<b>https://{URL_REPO}</b> e está no ar em <b>https://{URL_APP}</b>.</p>
 <pre class="claro">FORZY_CQ/
 ├── README.md               mapa de navegação do projeto
 ├── forzy_qml/features.py   etapa clássica — MESMO módulo em treino e inferência
